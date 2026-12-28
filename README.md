@@ -1,10 +1,14 @@
 <p align="center">
-<a href="https://github.com/YiMu-VidGen" title="Explore the YiMu video generation series"><picture>
+<a href="https://yimu-vidgen.github.io/CodeWorld-Bench/" title="Explore the CodeWorld-Bench website"><picture>
   <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="docs/assets/stadium-compact-still.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/stadium-still.svg">
   <source media="(max-width: 600px)" srcset="docs/assets/stadium-compact.svg">
   <img src="docs/assets/stadium.svg" width="100%" alt="CodeWorld-Bench · YiMu Video Generation Series — Follow an event from scene code to the camera view and final video. 48 scenes, 49 settings, 98 reference guides and 3 examples.">
 </picture></a>
+</p>
+
+<p align="center">
+  <a href="https://yimu-vidgen.github.io/CodeWorld-Bench/"><b>Project website ↗</b></a>　·　<a href="https://yimu-vidgen.github.io/CodeWorld-Bench/?lang=zh">中文</a>　·　<a href="https://yimu-vidgen.github.io/CodeWorld-Bench/#film">Watch the film</a>　·　<a href="https://yimu-vidgen.github.io/CodeWorld-Bench/#gallery">Explore 732 films</a>
 </p>
 
 <p align="center">
@@ -18,12 +22,12 @@
 
 ## Examples
 
-Each four-second clip pairs a **GPT-6.2 Astra** 3D scene rendered without textures (top) with the **Seedance 2.5** video it guided (bottom). Expand the task list for the full durations.
+Each four-second clip pairs a **GPT-6.2 Astra** 3D scene rendered without textures (top) with the **Seedance 2.5** video it guided (bottom). Open a pair to compare the guide and the video in sync.
 
 <p align="center">
-  <a href="docs/assets/soccer.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/soccer-still.webp"><img src="docs/assets/soccer.webp" width="228" alt="SP-FB-01 — Soccer attack, 1.25–5.25 s. Follow the two passes and the shot."></picture></a>
-  <a href="docs/assets/restaurant.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/restaurant-still.webp"><img src="docs/assets/restaurant.webp" width="228" alt="CAM-004 — Restaurant, 0.75–4.75 s. Count the chair seats that pass overhead."></picture></a>
-  <a href="docs/assets/entry.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/entry-still.webp"><img src="docs/assets/entry.webp" width="228" alt="UE50-046-A — Card access, 3.50–7.50 s. Check when the reader turns green and the door opens."></picture></a>
+  <a href="https://yimu-vidgen.github.io/CodeWorld-Bench/?example=SP-FB-01#gallery"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/soccer-still.webp"><img src="docs/assets/soccer.webp" width="228" alt="SP-FB-01 — Soccer attack, 1.25–5.25 s. Follow the two passes and the shot."></picture></a>
+  <a href="https://yimu-vidgen.github.io/CodeWorld-Bench/?example=CAM-004#gallery"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/restaurant-still.webp"><img src="docs/assets/restaurant.webp" width="228" alt="CAM-004 — Restaurant, 0.75–4.75 s. Count the chair seats that pass overhead."></picture></a>
+  <a href="https://yimu-vidgen.github.io/CodeWorld-Bench/?example=UE50-046-A#gallery"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/entry-still.webp"><img src="docs/assets/entry.webp" width="228" alt="UE50-046-A — Card access, 3.50–7.50 s. Check when the reader turns green and the door opens."></picture></a>
 </p>
 
 <details>
@@ -31,9 +35,9 @@ Each four-second clip pairs a **GPT-6.2 Astra** 3D scene rendered without textur
 
 | Setting | Task duration | What to watch |
 | --- | ---: | --- |
-| [SP-FB-01](docs/assets/soccer.webp) | 6 s | Track the ball through two passes and a shot. |
-| [CAM-004](docs/assets/restaurant.webp) | 14.75 s | Count the four chairs overhead. The full task also asks for a reverse view. |
-| [UE50-046-A](docs/assets/entry.webp) | 12 s | Compare two card presentations with the green light and door motion. |
+| [SP-FB-01](https://yimu-vidgen.github.io/CodeWorld-Bench/?example=SP-FB-01#gallery) | 6 s | Track the ball through two passes and a shot. |
+| [CAM-004](https://yimu-vidgen.github.io/CodeWorld-Bench/?example=CAM-004#gallery) | 14.75 s | Count the four chairs overhead. The full task also asks for a reverse view. |
+| [UE50-046-A](https://yimu-vidgen.github.io/CodeWorld-Bench/?example=UE50-046-A#gallery) | 12 s | Compare two card presentations with the green light and door motion. |
 
 Each example in the private evaluation dataset includes an executable Three.js scene, the original untextured render, a textured render, the exact prompt, a video and saved automated assessments. The previews use every third frame from the original 24 fps files and play at the original speed. Use the original files for scoring.
 
@@ -54,7 +58,7 @@ python -m unittest discover -s tests -v
 
 ### Dataset access
 
-The evaluation inputs and three complete replay examples are in a **private Hugging Face dataset**. If your account has dataset access, run the commands below. Skip `hf auth login` if you already set `HF_TOKEN`.
+The evaluation inputs and three complete replay examples are in a **private Hugging Face dataset**. The [public gallery](https://yimu-vidgen.github.io/CodeWorld-Bench/#gallery) needs no login. If your account has dataset access, run the commands below. Skip `hf auth login` if you already set `HF_TOKEN`.
 
 ```sh
 hf auth login
@@ -112,6 +116,6 @@ The code and protocol are public. See the [license](LICENSE) for the terms of us
 
 <p align="center">
   <a href="https://github.com/YiMu-VidGen" title="YiMu Video Generation Series"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/yimu_wordmark_dark.svg"><img src="docs/assets/yimu_wordmark.svg" width="76" align="absmiddle" alt="YiMu"></picture></a>
-  &ensp; <a href="#dataset-access">Dataset&nbsp;access</a> &ensp;
+  &ensp; <a href="https://yimu-vidgen.github.io/CodeWorld-Bench/">Project&nbsp;website</a> &ensp;
   <a href="LICENSE">Code&nbsp;license</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="cwbench/runtime/runtime_tool/runtime/vendor/LICENSE.txt">Three.js&nbsp;license</a>
 </p>
