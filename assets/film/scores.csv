@@ -87,11 +87,11 @@
 5,Author white,StreamRender-H3,F,54.78,points,49 settings
 5,Author white,StreamRender-H3,Q,70.10,points,49 settings
 5,Author white,StreamRender-H3,Overall,58.79,points,49 settings
-8,All six,Direct,Task,46.62,points,49 settings / 6 generators
-8,All six,Agent white,Task,71.79,points,49 settings / 6 generators
-8,All six,Agent texture,Task,72.24,points,49 settings / 6 generators
-8,All six,Agent white,Gain over direct,25.17,points,49 settings / 6 generators
-8,All six,Agent texture,Gain over direct,25.62,points,49 settings / 6 generators
+7,Primary four,Direct,Task,51.16,points,49 settings / 4 generators / 421 programs
+7,Primary four,Agent white,Task,76.71,points,49 settings / 4 generators / 421 programs
+7,Primary four,Agent texture,Task,77.22,points,49 settings / 4 generators / 421 programs
+7,Primary four,Agent white,Gain over direct,25.55,points,49 settings / 4 generators / 421 programs
+7,Primary four,Agent texture,Gain over direct,26.06,points,49 settings / 4 generators / 421 programs
 12,Original,Kling v4,Specified error,0,videos,10 edits
 12,Original,Seedance 2.5,Specified error,0,videos,10 edits
 12,Original,Wan 3.0,Specified error,0,videos,10 edits

@@ -6,7 +6,9 @@
 #featureVideo{display:block;width:100%;height:100%;object-fit:contain}
 #featureVideo::cue{font:500 0.83em/1.35 system-ui;background:rgb(0 0 0 / 82%);color:white}
 #film button{cursor:pointer;color:inherit}
-#featureStart{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px;background:linear-gradient(0deg,#03071588,#060a1540);font:500 18px var(--sans);text-shadow:0 2px 6px #000}
+#featureStart{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:0;background:linear-gradient(0deg,#030715bb,transparent 46%);font:500 18px var(--sans);text-shadow:0 2px 6px #000}
+/* Keep the entire still clickable, with the controls below the title. */
+#featureStart>*{position:relative;top:27%}
 #featureStart[hidden],#featureError[hidden]{display:none}
 #featureStart span:first-child{display:grid;place-items:center;border-radius:50%;width:62px;height:62px;color:#0d182e;background:#f6f8ff;text-shadow:none;transition:transform .3s}
 #featureStart:hover span:first-child{transform:scale(1.08)}
