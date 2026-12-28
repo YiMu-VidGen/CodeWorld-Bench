@@ -1,0 +1,9 @@
+CodeWorld-Bench • Private evaluation release
+
+The original project code is provided to authorized collaborators for
+evaluation. No public redistribution license is granted by this preview.
+
+The bundled Three.js files remain subject to their MIT license, included
+in cwbench/runtime/runtime_tool/runtime/vendor/LICENSE.txt. Third-party
+code, models, evaluation data and generated media remain subject to
+their respective terms.

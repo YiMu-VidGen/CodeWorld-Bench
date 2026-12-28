@@ -1,0 +1,80 @@
+{
+  "kind": "public-runtime-only; no scene implementation, fixture, reference, test or development dependency",
+  "files": [
+    {
+      "path": "capture.mjs",
+      "bytes": 9834,
+      "sha256": "77eb67f32398f6d0272007d19cac1e689dd8db1101ae76872bad45cadcff1a2a"
+    },
+    {
+      "path": "cli.mjs",
+      "bytes": 3933,
+      "sha256": "525087f26a9bf03231516b8195cb6664297d0e26584beff8272907eccd3fecb3"
+    },
+    {
+      "path": "CONTRACT.md",
+      "bytes": 4362,
+      "sha256": "59b92a8398e9556005fe5dd43a22cfeb1d99ad3d2abbc60741fabe82b3927b42"
+    },
+    {
+      "path": "generic_prompt.txt",
+      "bytes": 2578,
+      "sha256": "e1abd648067a2aba4b6c3cde17cee8bef016f9c2e7db130aeffe861b5e05ae5c"
+    },
+    {
+      "path": "provenance.mjs",
+      "bytes": 775,
+      "sha256": "666b03998274a49ff32e40771c30de9da6a1f26f4ac6d2bb9a0fa1c0a067fcf3"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4453,
+      "sha256": "2c92656b82bb5bd1c693a702ae112b4f2d88927277aebfdbc6ff8e58b99f52f4"
+    },
+    {
+      "path": "runtime/config.js",
+      "bytes": 366,
+      "sha256": "16db6b9c9420502a3fa1f778711e64ef7e796006eefdacf363b9c0c162f8649c"
+    },
+    {
+      "path": "runtime/contract.js",
+      "bytes": 2512,
+      "sha256": "c9d8fb547d6b0d173bde17191c53c8fdc5b93a3da46624044144fc8298f32e3b"
+    },
+    {
+      "path": "runtime/host.js",
+      "bytes": 4922,
+      "sha256": "f489a9c9da1292bd233a278e467c309807117ff946d5d07a395a82034a5bcdc2"
+    },
+    {
+      "path": "runtime/index.html",
+      "bytes": 738,
+      "sha256": "560b9a1473a3daf34039d4e79c5d13a487962578e8dc7ad43814c86ac9683d09"
+    },
+    {
+      "path": "runtime/style.css",
+      "bytes": 804,
+      "sha256": "881670a74444a882193cb17903466701d97465420c2cec4eb5003ed56f3f5c78"
+    },
+    {
+      "path": "runtime/vendor/LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    },
+    {
+      "path": "runtime/vendor/three.core.js",
+      "bytes": 1403455,
+      "sha256": "eb077d2417f61d3e6d9264c317cabc4ea35769ed6b0ab533067292a550784c20"
+    },
+    {
+      "path": "runtime/vendor/three.module.js",
+      "bytes": 603113,
+      "sha256": "c8211c69345d2e9949dc7a8ac969380497aa0600a5a8ac6a459c8cd02dd9cb8a"
+    },
+    {
+      "path": "server.mjs",
+      "bytes": 2395,
+      "sha256": "543f2003f7784790b7ce8b03e0d1e10c6ebd34f435410f679cd20aa67e6809e3"
+    }
+  ]
+}

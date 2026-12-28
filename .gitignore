@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.browser/
+.native/
+.musiq/
+.dover/
+.env
+.env.*
+.ruff_cache/
+.pytest_cache/
+.DS_Store
+data/
+work/
+example-run/

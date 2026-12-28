@@ -1,0 +1,5 @@
+# Example replay also needs ffmpeg and ffprobe on PATH.
+# See docs/quality.md for the separate environments used to measure video quality.
+Pillow>=10.1,<13
+huggingface_hub>=1.3,<2
+numpy>=1.26,<3
