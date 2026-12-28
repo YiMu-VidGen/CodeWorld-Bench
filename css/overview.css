@@ -1,0 +1,96 @@
+#studySummary{padding-block:clamp(48px,6vw,104px);color:var(--ink);scroll-margin-top:60px;--accent:#84dcca}
+html[data-theme=light] #studySummary{--accent:#006b61}
+.study-links{display:flex;align-items:center;flex-wrap:wrap;gap:16px 26px;border-bottom:1px solid var(--line);padding-bottom:22px;font:500 14px var(--sans)}
+.study-links span,#studySummary small{font:500 13px var(--mono);color:var(--accent);letter-spacing:.05em}
+.study-links span{margin-right:auto}
+#studySummary h2{font:560 clamp(32px,4.4vw,72px)/1.14 var(--sans);letter-spacing:-.046em;margin:46px 0 18px;text-wrap:balance}
+#studySummary p{font:400 16px/1.78 var(--sans);color:var(--ink-soft);margin:0;text-wrap:pretty}
+#studySummary>p{font-size:clamp(17px,1.45vw,22px);max-width:52em}
+.study-charts{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:46px}
+.study-charts article{display:flex;flex-direction:column;border-top:1px solid var(--line-ui);padding-top:26px;min-width:0}
+.study-charts h3{font:560 clamp(22px,2vw,34px)/1.3 var(--sans);letter-spacing:-.035em;margin:14px 0}
+.study-charts label{font-size:14px;display:flex;align-items:center;gap:16px;margin:22px 0 12px}
+.study-charts select{background:var(--card);border:1px solid var(--line-ui);border-radius:7px;font:500 15px var(--sans);color:var(--ink);padding:8px 12px;cursor:pointer}
+.study-charts a,.study-charts p b,#studySummary a:hover{color:var(--accent)}
+.study-charts a{font:500 15px var(--sans);margin-top:26px;align-self:flex-start}
+.study-bars{margin-top:auto;padding-top:28px}
+.score-line{display:grid;grid-template-columns:9em 1fr 3.4em;align-items:center;gap:10px;min-height:38px;font:450 15px var(--sans);font-variant-numeric:tabular-nums}
+.score-line i{height:7px;background:linear-gradient(90deg,currentColor var(--score),var(--line) var(--score));border-radius:4px;color:var(--muted)}
+.score-line b{text-align:right}
+.score-line.lead,.score-line.lead i{color:var(--accent)}
+@media(max-width:850px){.study-charts{grid-template-columns:1fr;gap:40px}.study-links span{width:100%}.study-links{gap:14px}.score-line{font-size:13px;grid-template-columns:8.4em 1fr 3em}.study-charts select{max-width:68%}}
+#studySummary{width:min(88%,1320px);margin-inline:auto}
+#studySummary article p{min-height:3.56em}
+#studySummary h2,#studySummary h3{text-wrap:balance}
+#studySummary a:focus-visible,#studySummary select:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(min-width:1100px){#nav .nav-cta{display:inline-flex;align-items:center}}
+@media(max-width:1099px){#overview .cover-actions{gap:clamp(9px,2vw,20px)}}
+@media(max-width:500px){#studySummary{width:89%}#studySummary h2{font-size:29px}.study-links{font-size:13px}.study-charts h3{font-size:21px}#overview .cover-actions{font-size:12px}}
+@media(max-width:359px){#overview .cover-code{display:none}}
+
+/* Project navigation and comparison table */
+#nav .yimu-home{gap:8px;align-items:center;padding:7px 12px;min-height:36px;white-space:nowrap}
+#nav .yimu-home img{flex-shrink:0;max-width:none;width:59px;height:auto}
+#nav .yimu-home svg{opacity:.66}
+#nav .yimu-home .yi-on-light,html[data-theme=light] #nav .yimu-home .yi-on-dark{display:none}
+html[data-theme=light] #nav .yimu-home .yi-on-light{display:block}
+html[data-theme] #nav .nav-cta.yimu-home:hover,html[data-theme] #nav .nav-cta.yimu-home:focus-visible{border-color:#11b8c1;background:rgb(20 172 192/.10);color:var(--ink)}
+#guideComparison,#footer,#allPairs{scroll-margin-top:95px}
+.pr-table-ref{font:500 .87em var(--mono);white-space:nowrap;color:var(--muted);margin-inline-start:.42em}
+#allPairs{min-width:0;max-width:100%;margin-top:26px;font:500 15px var(--sans);line-height:1.55}
+#allPairs summary{display:flex;align-items:center;gap:.6em;color:var(--accent);cursor:pointer;width:fit-content;list-style:none}
+#allPairs summary::-webkit-details-marker{display:none}
+#allPairs summary:after{content:'＋';font:400 1.1em var(--mono)}
+#allPairs[open] summary:after{content:'−'}
+#allPairs :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#studySummary #allPairs p{font-size:14px;min-height:0;margin:12px 0}
+#allPairs>div{position:relative;isolation:isolate;max-width:100%;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain;border-block:1px solid var(--line-ui)}
+#allPairs table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font:440 13px/1.32 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+#allPairs th,#allPairs td{padding:11px 13px;text-align:right;vertical-align:bottom}
+#allPairs th{color:var(--ink);font-weight:550}
+#allPairs thead th:not(:first-child){max-width:8.8em;white-space:normal}
+#allPairs th:first-child{position:sticky;left:0;background:#10151c;z-index:1;text-align:left;border-inline-end:1px solid var(--line-ui)}
+html[data-theme=light] #allPairs th:first-child{background:#f6f8fc}
+#allPairs tbody :is(td,th){border-top:1px solid var(--line)}
+#allPairs b{color:var(--accent);font-weight:750}
+#allPairs .selected-source,#allPairs tbody tr:hover td{background:rgb(5 175 151/.09)}
+#allPairs .selected-source{box-shadow:inset 0 -1px 0 rgb(5 175 151/.18)}
+@media(min-width:851px){.study-charts{align-items:start}.study-charts article{min-width:0}}
+@media(max-width:850px){.study-charts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:500px){#studySummary .study-links{column-gap:18px}#allPairs td,#allPairs th{padding:10px 8px}#allPairs table{font-size:12px}}
+@media(max-width:390px){#overview .cover-actions{gap:9px;font-size:11px}}
+@media(max-width:359px){#overview .cover-code{display:none}}
+
+/* Let the expanded matrix use both chart columns. */
+.study-charts{row-gap:0}
+#allPairs{grid-column:1/-1;margin-top:25px}
+#allPairs table{width:100%;min-width:960px}
+#allPairs th,#allPairs td{padding:13px 9px}
+#allPairs .selected-source{background:rgb(5 175 151/.085)}
+#allPairs thead th.selected-source{color:var(--accent)}
+@media(min-width:851px){
+  #allPairs{margin-top:-23.25px}
+  #allPairs summary{margin-left:53%}
+  #studySummary #allPairs p{margin:26px 0 15px}
+}
+@media(max-width:850px){
+  .study-charts article+article{margin-top:40px}
+  #allPairs table{min-width:850px}
+  #allPairs th,#allPairs td{padding:11px 8px}
+}
+@media(min-width:360px) and (max-width:1099px){
+  #nav .nav-cta.yimu-home{display:inline-flex;position:absolute;left:clamp(56px,6vw,68px);padding:4px 0 4px 12px;min-height:24px;border:0;border-left:1px solid var(--line-ui);border-radius:0;background:transparent}
+  #nav .yimu-home img{width:50px}
+  #nav .yimu-home svg{display:none}
+  #nav .brand-word{display:none}
+  #nav:not(.is-scrolled) .nav-cta.yimu-home{left:45px}
+}
+@media(min-width:851px){
+  .study-charts{align-items:stretch}
+  .study-charts article>a{line-height:1.55}
+  #guideComparison{padding-bottom:49.25px}
+  #guideRanking{margin-top:auto}
+}
+/* The daylight slider and the no-WebGL cover can be light while the rest of the page is dark. */
+body:has(#overview:is(.still,.daylight)) #nav:not(.is-scrolled) .yimu-home .yi-on-dark{display:none}
+body:has(#overview:is(.still,.daylight)) #nav:not(.is-scrolled) .yimu-home .yi-on-light{display:block}

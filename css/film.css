@@ -1,0 +1,88 @@
+/* Film and chapter index. The poster is portrait, the player uses a 16:9 still from the film. */
+#film{scroll-margin-top:58px;color:#edf2ff;background:radial-gradient(ellipse 65% 70% at 26% 52%,#182548,transparent),#030510;padding:clamp(60px,7vw,120px) 6% 0}
+.feature{display:grid;grid-template-columns:minmax(0,1.98fr) minmax(0,1fr);column-gap:5%;align-items:center;max-width:1440px;margin:auto}
+.feature-screen{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#07090e;box-shadow:0 32px 65px -38px #000c;isolation:isolate}
+#featureAudio{margin:0 0 12px;font:450 14px/1.5 var(--sans);color:inherit}
+#featureVideo{display:block;width:100%;height:100%;object-fit:contain}
+#featureVideo::cue{font:500 0.83em/1.35 system-ui;background:rgb(0 0 0 / 82%);color:white}
+#film button{cursor:pointer;color:inherit}
+#featureStart{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px;background:linear-gradient(0deg,#03071588,#060a1540);font:500 18px var(--sans);text-shadow:0 2px 6px #000}
+#featureStart[hidden],#featureError[hidden]{display:none}
+#featureStart span:first-child{display:grid;place-items:center;border-radius:50%;width:62px;height:62px;color:#0d182e;background:#f6f8ff;text-shadow:none;transition:transform .3s}
+#featureStart:hover span:first-child{transform:scale(1.08)}
+#featureStart time{font:13px var(--mono);color:#f8dec9}
+#filmTitle{font:470 clamp(29px,3.05vw,52px)/1.11 var(--sans);letter-spacing:-.056em;margin:18px 0 28px}
+#filmTitle em{font:italic 400 1.08em/1 Newsreader,serif;color:#ffb592}
+html[lang=zh] #filmTitle{line-height:1.25;letter-spacing:-.02em}
+html[lang=zh] #filmTitle em{font:inherit}
+.feature-chapters{display:grid}
+.feature-chapters button{border-top:1px solid #acbfe83d;display:flex;align-items:center;gap:22px;text-align:left;font:450 clamp(14px,1.05vw,18px) var(--sans);padding:clamp(12px,1.2vw,20px) 0}
+.feature-chapters button::after{content:'↗';margin-left:auto;color:#9bb4d9}
+.feature-chapters time{font:12px var(--mono);color:#acc6fb}
+#film .feature-chapters button:is([aria-current],:hover),#film .feature-chapters [aria-current] time,.feature-links a:hover{color:#ffb592}
+.feature-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px clamp(18px,2.4vw,42px);margin-top:24px;border-top:1px solid #abcaff33;padding-top:16px;font:480 14px/1.7 var(--sans);color:#bac9eb}
+.feature-links a:first-child{color:#fff}
+#film :is(button,a):focus-visible{outline:2px solid #ffb592;outline-offset:-3px}
+#main .dot-field{grid-template-columns:repeat(11,1fr)}
+#main .matrix .cell{color:var(--ink);background:var(--card);min-width:0}
+#main .matrix .cell:is(:hover,.is-active){background:var(--card-2);box-shadow:inset 0 0 0 1px var(--accent)}
+#main .matrix .cell.copied{--accent:#accaff}
+#main .matrix .cell.repaired{--accent:#ff966d}
+#main .evidence-grid{align-items:center}
+#main .evidence-grid .plate img{aspect-ratio:auto;height:auto;object-fit:contain}
+#trackDesc .route-item{display:flex;align-items:center;justify-content:space-between;gap:10px;line-height:1.55;font:450 14px/1.65 var(--sans)}
+.route-item strong{font-weight:500;color:#d5d7de}
+.route-item strong.PASS{color:#a2e5cc}
+.route-item strong.FAIL{color:#ffab86}
+#main #tracks .track-panel{color:#edf2ff;--muted:#bcc7df;--muted-2:#adbbd5}
+#main #checks .PLAYBACK{color:#aaaeb2}
+#main #checks #reviewFrames .PLAYBACK{color:inherit}
+#main #gap .q-row h3{line-height:1.27}
+@media(max-width:940px){
+  .feature{grid-template-columns:1fr}
+  .feature-info{margin-top:26px}
+  #filmTitle br{display:none}
+  #filmTitle em{margin-inline-start:.2em}
+  #filmTitle{margin:10px auto 20px}
+  .feature-chapters{grid-template-columns:1fr 1fr;column-gap:22px}
+}
+@media(max-width:600px){
+  #film{padding-inline:5%}
+  #featureStart{font-size:15px}
+  #featureStart span:first-child{width:44px;height:44px}
+  #filmTitle br{display:block}
+  #filmTitle em{margin:0}
+  #filmTitle{font-size:33px}
+  .feature-chapters{grid-template-columns:1fr}
+  .feature-links{font-size:13px;gap:8px 17px;margin-top:6px}
+}
+/* Keep the film and tour actions clear of the five stage controls on portrait screens. */
+#overview.portrait:not(.open) .cover-copy{top:20.5%}
+#overview.portrait .cover-copy p br{display:none}
+#overview.portrait .cover-copy p{margin:.3svh 0 1.35svh}
+#overview.portrait .cover-copy p[lang=en]{font-size:min(4.25vw,2.3svh)}
+#overview.portrait .cover-copy p[lang=zh]{font-size:min(5.1vw,2.35svh)}
+@media(max-height:800px){
+  #overview:not(.portrait) .cover-copy p{margin-bottom:3.2vh}
+}
+#main .replay-edit{display:inline-block;margin:12px 5px 4px;color:#2c4a84;font:500 14px/1.4 var(--sans)}
+#main .replay-edit:hover{text-decoration:underline}
+#film{background:radial-gradient(ellipse 65% 54% at 26% 48%,#182548,transparent),#030510}
+@media(max-width:365px){#overview.portrait .cover-actions{font-size:12px;gap:10px}#overview.portrait #discover{padding-inline:10px}}
+@media(max-width:760px){
+  #main #compare .transport{flex-wrap:wrap;gap:12px}
+  #main #compare .transport-right{width:100%;gap:6px;letter-spacing:0;font-size:10px}
+  #main #compare .ghost-btn{display:block;margin-left:auto;text-transform:none;font:500 12px/1.3 var(--sans);letter-spacing:0;white-space:normal}
+}
+
+.feature-media{min-width:0;position:relative}
+#featureVideo.inline-cc:not(:fullscreen)::cue{color:transparent;background:transparent;text-shadow:none}
+#featureCaption{position:absolute;top:100%;width:100%;padding-top:.56em;text-align:center;text-wrap:balance;font:470 clamp(15px,1.3vw,21px)/1.42 var(--sans);color:#fafafa}
+.feature:has(#featureVideo[controls]) .feature-links{margin-top:clamp(54px,4.8vw,82px)}
+@media(max-width:940px){
+  .feature:has(#featureVideo[controls]) .feature-info{margin-top:67px}
+  .feature:has(#featureVideo[controls]) .feature-links{margin-top:12px}
+}
+@media(max-width:365px){
+  .feature:has(#featureVideo[controls]) .feature-info{margin-top:78px}
+}

@@ -1,0 +1,45 @@
+/* Figure 2 uses the paper's actual source frames at 24 Hz. Only the viewport crops them. */
+#gateCase {max-width:var(--max); margin:0 auto; border-block:1px solid var(--line); padding:12px 0 18px}
+.gate-tools,.gate-clock {display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.gate-tools {justify-content:space-between; margin-bottom:12px}
+.gate-clock button {font:500 14px var(--mono); font-variant-numeric:tabular-nums; padding:11px 16px; color:var(--muted); border:1px solid var(--line); border-radius:24px}
+.gate-clock button:hover {color:var(--ink); border-color:var(--muted)}
+.gate-clock button[aria-pressed=true] {background:var(--ink);color:var(--page);border-color:var(--ink)}
+.gate-grid {display:grid; grid-template-columns:1fr 1fr; gap:clamp(12px,2vw,32px)}
+.gate-arm {min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.gate-arm b {grid-column:1/-1; font-size:clamp(15px,1.24vw,20px); font-weight:500;padding:6px 0}
+.gate-shot {position:relative;overflow:hidden;aspect-ratio:1.25;background:var(--card);border-radius:9px}
+.gate-shot img {display:block;height:100%;width:100%;object-fit:cover;object-position:9% 50%;cursor:zoom-in}
+.gate-shot img:focus-visible {outline:3px solid var(--burn);outline-offset:-4px}
+.gate-shot span {position:absolute;top:8px;left:8px;color:white;background:rgb(8 13 19 / .82);border-radius:4px;padding:5px 9px;font:500 12px var(--mono);pointer-events:none}
+#gateCase[data-frame="96"] .gate-arm:last-child .gate-shot:after {content:"";position:absolute;left:38%;width:19%;top:43%;height:16%;box-sizing:border-box;border:2px solid #ffe283;box-shadow:0 0 0 1px #2f2818aa;border-radius:4px;pointer-events:none}
+#gateCase figcaption {margin:16px 0 0;color:var(--ink-soft);font-size:clamp(14px,1.2vw,17px);line-height:1.55}
+#main .dot-field {grid-template-columns:repeat(11,1fr);max-width:590px;margin-inline:auto}
+#main :is(.dot.other,.lg.other) {background:var(--ink);border:none;border-radius:3px}
+#main #attribution .matrix {margin-bottom:30px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#attribution .cell-name {font-size:clamp(10px,.94vw,13px);letter-spacing:.025em}
+#attribution .cell b {font-size:clamp(22px,2.4vw,36px);font-variant-numeric:tabular-nums}
+#attribution .cell {padding:clamp(9px,1.4vw,18px)}
+#attribution .axis-x,#attribution .axis-y {font-size:11px;letter-spacing:.05em}
+@media (max-width:900px) {
+  .gate-arm {grid-template-columns:1fr}
+  .gate-shot {aspect-ratio:1.45}
+  #gateCase[data-frame="96"] .gate-arm:last-child .gate-shot:after {left:34%;width:17%}
+}
+@media (max-width:560px) {
+  .gate-tools {gap:3px}
+  .gate-clock {width:100%;gap:6px}
+  .gate-clock button {flex:1;padding:12px 4px;font-size:12px}
+  .gate-grid {gap:7px}
+  .gate-shot {aspect-ratio:1.12}
+  .gate-shot span {top:4px;left:4px;font-size:10px;padding:3px 6px}
+  #gateCase[data-frame="96"] .gate-arm:last-child .gate-shot:after {left:42%;width:22%}
+}
+
+.paper-score {font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums;margin:12px 0;color:inherit}
+#screening #paperReadout:not([hidden]) {display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;border-block:1px solid var(--line);padding:12px 0}
+#screening #paperReadout small {font-size:12px}
+#screening #paperReadout:not([hidden]) + #reading {border-top:0;padding-top:4px}
+#context .paper-metric {font-size:clamp(18px,1.6vw,23px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#reviewFrames .paper-score {font-size:13px;margin:4px 0}
+#trackPaper {color:var(--ink);font-weight:550;margin:10px 0}

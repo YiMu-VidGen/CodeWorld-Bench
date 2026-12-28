@@ -1,0 +1,107 @@
+/* Light reading surfaces. Keep each colour role consistent across scores and diagrams. */
+:root[data-theme="light"] #main :is(#pipeline, #compare, #tracks, #evidence) {
+  --w: #096d5a;
+  --p: var(--orange);
+  --v: var(--blue);
+  --err: #a03024;
+}
+:root[data-theme="light"] #main :is(.stage-shell, .compare-shell, .track-shell, .attr-block, .diagram, .plate) {
+  border-color: var(--line);
+  box-shadow: 0 14px 40px -26px rgb(24 54 102 / 30%);
+}
+:root[data-theme="light"] #main :is(.q-figure b, .big-stat b),
+:root[data-theme="light"] #footer .footer-mark { background: none; }
+:root[data-theme="light"] #main #gap .q-figure b { color: var(--blue); }
+
+/* Public inputs, replay, and the per-requirement scorecard. */
+:root[data-theme="light"] #main #pipeline .stage-tab.is-active {
+  background: #e4edff;
+  box-shadow: inset 0 -3px var(--blue);
+}
+:root[data-theme="light"] #main #pipeline .stage-tab.is-active :is(b, span) { color: #17428f; opacity: 1; }
+:root[data-theme="light"] #main #pipeline .stage-cap { color: white; background: linear-gradient(transparent,#071222d9); }
+:root[data-theme="light"] #main #pipeline .stage-media.scoring,
+:root[data-theme="light"] #main #checks { color: var(--ink); background: var(--card); }
+:root[data-theme="light"] #main #checks thead,
+:root[data-theme="light"] #main #checks :is(.PLAYBACK, .UNKNOWN) { color: var(--muted); }
+:root[data-theme="light"] #main #checks tbody tr { border-color: var(--line-soft); }
+:root[data-theme="light"] #main #checks tbody tr:is(:hover, :focus-within) { background: #edf3ff; }
+:root[data-theme="light"] #main :is(#checks,#trackDesc) .PASS { color: var(--w); }
+:root[data-theme="light"] #main :is(#checks,#trackDesc) .FAIL { color: var(--err); }
+:root[data-theme="light"] #main .flow .node { background: var(--card); border-left-color: var(--c, var(--line)); }
+:root[data-theme="light"] #main .flow button.node:hover { border-color: var(--c, var(--ink)); }
+:root[data-theme="light"] #main .flow .node.score { background: #fff4ed; }
+:root[data-theme="light"] #main :is(.phase, .proto-track) { background: var(--card); }
+:root[data-theme="light"] #main .phase:is(:hover, .is-lit) { border-color: var(--v); background: #edf3ff; }
+
+/* Comparison controls live on white. Only buttons over footage need a dark backing. */
+:root[data-theme="light"] #main :is(#compare, #tracks) { color-scheme: light; }
+:root[data-theme="light"] #main #compare .cmp-tile figcaption { color: var(--ink); border-color: var(--line); }
+:root[data-theme="light"] #main #compare .tag { background: var(--p); color: white; flex-shrink: 0; }
+:root[data-theme="light"] #main #compare .cmp-tile:first-child .tag { background: var(--v); }
+:root[data-theme="light"] #main #compare .cue-strip :is(button,b) { color: var(--muted); }
+:root[data-theme="light"] #main #compare .cue-strip button:is(:hover,[aria-pressed="true"]),
+:root[data-theme="light"] #main #compare .cue-strip button:is(:hover,[aria-pressed="true"]) b { color: var(--burn); }
+:root[data-theme="light"] #main #compare .sync-dot { box-shadow: none; }
+:root[data-theme="light"] #main #compare .sync-dot.lag { background: var(--p); }
+:root[data-theme="light"] #main #compare #cmpScrub { --line: #8798af; }
+:root[data-theme="light"] #main #compare .play-btn:hover { background: var(--v); color: white; }
+:root[data-theme="light"] #main #tracks .track-panel { --muted: inherit; --muted-2: inherit; color: var(--ink); }
+:root[data-theme="light"] #main #tracks .route-item .UNKNOWN { color: var(--muted); }
+:root[data-theme="light"] #main #tracks :is(.track-play, .track-tc) { color: white; background: #0b162ed6; border-color: #ffffff9c; }
+:root[data-theme="light"] #main #tracks .track-play:hover { background: var(--v); }
+:root[data-theme="light"] #main #tracks .track-meta div { background: var(--page); border-radius: 8px; }
+:root[data-theme="light"] #main #tracks .range-viz { background: var(--line); }
+:root[data-theme="light"] #main #tracks :is(.pill,.seg-btn):hover,
+:root[data-theme="light"] #main #compare .ghost-btn:hover { border-color: var(--v); }
+
+/* The decorative camera pan sits behind a light scrim; no filter on the study videos. */
+:root[data-theme="light"] #main #manifesto { --burn: var(--orange); background: var(--bg); }
+:root[data-theme="light"] #main #manifesto .manifesto-media video { filter: none; }
+:root[data-theme="light"] #main #manifesto .manifesto-scrim {
+  background: linear-gradient(90deg, #f6f8fc 0%, #f6f8fceb 33%, #f6f8fc94 60%, #f6f8fc0f),
+              linear-gradient(0deg, #f6f8fc, transparent 50%);
+}
+:root[data-theme="light"] #main #manifesto :is(.manifesto-quote, .manifesto-stats b) { color: var(--ink); }
+:root[data-theme="light"] #main #manifesto :is(.manifesto-stats i, .manifesto-sub) { color: #344660; }
+:root[data-theme="light"] #main #manifesto .micro-label { color: #1d4b9f; }
+@media (max-width: 950px) {
+  :root[data-theme="light"] #main #manifesto .manifesto-scrim {
+    background: linear-gradient(0deg, #f6f8fc 0%, #f6f8fcee 50%, #f6f8fcdf 75%, #f6f8fc3b 100%);
+  }
+}
+
+@media (max-width: 600px) {
+  :root[data-theme="light"] #main #manifesto .manifesto-stats {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 12px;
+  }
+  :root[data-theme="light"] #main #manifesto .manifesto-stats i {
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: .03em;
+  }
+}
+
+/* Evidence, intervals, and links. */
+:root[data-theme="light"] #main #evidence :is(.dot.on, .lg.pass) { background: #257d68; }
+:root[data-theme="light"] #main #evidence :is(.dot.bad, .lg.bad) { background: #d0542b; }
+:root[data-theme="light"] #main #evidence :is(.dot.unk, .lg.unk) { background: #60718a; }
+:root[data-theme="light"] #main #evidence .dot.unk::before { color: #fff; }
+:root[data-theme="light"] #main #evidence .matrix { margin-bottom: 30px; }
+:root[data-theme="light"] #main #evidence .cell.copied { --accent: var(--v); }
+:root[data-theme="light"] #main #evidence .cell.repaired { --accent: var(--p); }
+:root[data-theme="light"] #main #evidence .cell.is-active { box-shadow: inset 0 0 0 2px var(--accent); }
+:root[data-theme="light"] #main #paperResults { --pr-blue: var(--blue); --pr-violet: #7542aa; }
+:root[data-theme="light"] #main #paperResults .pr-meter::before { background: #8392a9; }
+:root[data-theme="light"] #main #paperResults .pr-meter::after { box-shadow: 0 0 0 1.5px #fff; }
+:root[data-theme="light"] #main #paperResults .pr-readout { border: 1px solid var(--line-soft); }
+:root[data-theme="light"] #main #paperResults .pr-group button:hover { border-color: var(--pr-blue); }
+:root[data-theme="light"] #main #paperResults .pr-group button[aria-pressed="true"],
+:root[data-theme="light"] #main #tracks :is(.pill, .seg-btn).is-active,
+:root[data-theme="light"] #main #compare .ghost-btn[aria-pressed="true"],
+:root[data-theme="light"] #main #stageNext { background: var(--blue); border-color: var(--blue); color: #fff; }
+:root[data-theme="light"] #main #stageNext:hover { background: #163d8b; }
+:root[data-theme="light"] #main #caseStrip { background: var(--bg); }
+:root[data-theme="light"] #footer #bibtex { background: var(--card); color: var(--ink-soft); white-space: pre-wrap; overflow-wrap: anywhere; }

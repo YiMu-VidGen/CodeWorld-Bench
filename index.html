@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeWorld-Bench · Evaluating Code-to-Video Generation</title>
+<meta name="description" content="Explore 12 coding agent configurations and 10 video generators across six task families. Compare direct generation with guides rendered from executable programs.">
+<link rel="canonical" href="https://yimu-vidgen.github.io/CodeWorld-Bench/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YiMu">
+<meta property="og:title" content="CodeWorld-Bench · Evaluating Code-to-Video Generation">
+<meta property="og:description" content="Follow a scene from a written request to its rendered guide and final video. Explore 732 films and compare 10 video generators.">
+<meta property="og:url" content="https://yimu-vidgen.github.io/CodeWorld-Bench/">
+<meta property="og:image" content="https://yimu-vidgen.github.io/CodeWorld-Bench/assets/img/project-preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="CodeWorld-Bench interactive homepage with a 3D classroom and six scene previews">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#060810" id="themeColor">
+<script>
+(function () {
+  var theme = "dark";
+  try {
+    var param = new URLSearchParams(location.search).get("theme");
+    var saved = null;
+    try { saved = localStorage.getItem("cwbench-theme"); } catch (e) {}
+    if (param === "light" || param === "dark") theme = param;
+    else if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  document.documentElement.dataset.theme = theme;
+  var meta = document.getElementById("themeColor");
+  if (meta) meta.setAttribute("content", theme === "light" ? "#f6f8fc" : "#060810");
+})();
+</script>
+<style>html{background:#000000}html[data-theme="light"]{background:#f6f8fc}</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050608'/%3E%3Ccircle cx='11' cy='16' r='4' fill='%2364d2ff'/%3E%3Ccircle cx='21' cy='16' r='4' fill='%23ffd60a'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jbmono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/main.css">
+<noscript><style>.reveal { opacity: 1 !important; transform: none !important; filter: none !important; } .cursor, .intro { display: none; }</style></noscript>
+<link rel="stylesheet" href="css/space.css">
+<link rel="stylesheet" href="css/chapters.css">
+<link rel="stylesheet" href="css/cinema.css">
+<link rel="stylesheet" href="css/aurora.css">
+<link rel="stylesheet" href="css/sequence.css">
+<link rel="stylesheet" href="css/film.css">
+<link rel="stylesheet" href="css/results.css">
+<link rel="stylesheet" href="css/light.css">
+<link rel="stylesheet" href="css/light-media.css">
+<link rel="stylesheet" href="css/light-research.css">
+<link rel="stylesheet" href="css/events.css">
+<link rel="stylesheet" href="css/overview.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#overview" aria-label="CW-Bench home">
+    <svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 2 37 11.5v17L20 38 3 28.5v-17L20 2ZM3 11.5 20 21l17-9.5M20 21v17M12 7l17 9.5V26l-9 5-9-5V16"/></svg>
+    <span class="brand-word" data-i18n="brand">CW-Bench</span>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Sections">
+    <a href="#overview" data-i18n="nav.overview">Overview</a>
+    <a href="#film" data-i18n="nav.film">Film</a>
+    <a href="#pipeline" data-i18n="nav.pipeline">Pipeline</a>
+    <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+    <a href="#evidence" data-i18n="nav.evidence">Evidence</a>
+    <a href="#results" data-i18n="nav.results">Results</a>
+  </nav>
+  <div class="nav-side">
+    <button class="nav-burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navLinks" data-i18n="nav.sections">Sections</button>
+    <button class="theme-switch" id="themeSwitch" type="button" aria-label="Switch to light mode" aria-pressed="false">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A7.5 7.5 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="lang-switch" id="langSwitch" type="button" aria-label="Switch language">
+      <span class="lang-en">EN</span><span class="lang-zh">中文</span>
+    </button>
+    <a class="nav-cta yimu-home" href="https://yimu-vidgen.github.io/" aria-label="YiMu" target="_blank" rel="noopener">
+      <img class="yi-on-dark" src="assets/img/yimu-on-dark.svg" width="60" height="19" alt="YiMu">
+      <img class="yi-on-light" src="assets/img/yimu-on-light.svg" width="60" height="19" alt="YiMu">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" aria-hidden="true"><path d="m3 13 10-10M4 3h9v9"/></svg>
+    </a>
+  </div>
+  <div class="nav-progress" aria-hidden="true"><span id="navProgress"></span></div>
+</header>
+<aside class="section-rail" id="sectionRail" aria-label="Section index"></aside>
+
+<main id="main">
+
+<!-- 01 · HERO -->
+<section id="overview" class="atlas" data-section="01" data-label="Overview">
+ <div class="firmament" aria-hidden="true"></div>
+ <canvas id="universe" aria-hidden="true"></canvas>
+ <div id="portals"></div>
+ <div id="code7" hidden><b></b><pre></pre></div>
+ <div id="deck7" hidden>
+   <div id="toolbar7" hidden><strong></strong><div></div></div>
+   <div id="frames7"></div>
+   <p id="syncError" hidden></p>
+ </div>
+ <button id="focusWorld"></button>
+ <div class="hero-tools">
+   <select id="branch8" hidden aria-label="Access / 门禁"><option value="A">A ✓</option><option value="B">B ×</option></select>
+   <span id="currentWorld"></span>
+   <input type="range" id="slice" aria-label="X-ray coverage / 透视范围" min="0" max="100" value="48" hidden>
+   <button id="scanner" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2 22 7v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10M2 17l10-5V2m0 10 10 5"/></svg><span lang="en">X-ray</span><span lang="zh">透视</span></button>
+  <button id="expand7"></button>
+ </div>
+ <div class="cover-copy">
+  <div class="hero-caption"><b></b><span lang="en">Code-to-video evaluation</span><span lang="zh">代码到视频的端到端评测</span></div>
+  <h1 lang="en-US" aria-label="CodeWorld-Bench"><strong>C</strong>ode<strong>W</strong>orld-Bench</h1>
+  <p lang="en">Can a model plan a shot<br> and <em>film it?</em></p>
+  <p lang="zh">从程序到成片，<em>动作</em>做对了吗？</p>
+  <div class="cover-actions">
+   <button id="discover" class="noir"><svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor"><path d="M1 1L13 8 1 15Z"/></svg><span lang="en">Explore a scene</span><span lang="zh">探索交互场景</span></button>
+   <a class="cover-code" href="https://github.com/YiMu-VidGen/CodeWorld-Bench" target="_blank" rel="noopener">GitHub ↗</a>
+   <a href="#film" id="watchFilm"><span lang="en">Watch film · 2 min</span><span lang="zh">观看短片 · 2 分钟</span> <i>↘</i></a>
+  </div>
+ </div>
+ <div id="sequence7"></div>
+ <div class="atlas-end"><span><span lang="en"><a href="#gallery">Gallery　 /　 732 films　↓</a></span><span lang="zh"><a href="#gallery">图库　 /　 732 条成片　↓</a></span></span>
+ <label class="sun-control"><span aria-hidden="true">☼</span><input id="sunset" type="range" min="0" max="1" step="0.01" value="1" aria-label="Day to night / 昼夜光照"><span aria-hidden="true">☾</span></label>
+ <button id="motion"></button></div>
+ <div id="study" hidden>
+   <div id="tourBar" hidden><i></i></div>
+   <div class="study-head"><button id="resetAtlas"></button><div id="steps"></div><div id="switchWorld"><button id="before" aria-label="Previous world">←</button><span></span><button id="after" aria-label="Next world">→</button></div></div>
+   <div class="study-view">
+    <div id="context"></div>
+    <div id="monitor" hidden>
+      <video id="actual" muted playsinline preload="none"></video>
+      <video id="base" muted playsinline preload="none"></video>
+      <span id="sash"></span><input type="range" min="0" max="100" value="50" id="divider" aria-label="Split view">
+      <div id="caption"></div><div id="mediaError" hidden></div>
+    </div>
+   </div>
+   <div class="study-foot">
+     <div id="transport4"><button id="play4"></button><output></output><input type="range" min="0" value="0" step=".01" id="seek4" aria-label="Time"><span></span></div>
+     <button id="auto7"></button>
+     <button class="noir" id="stepForward"></button>
+   </div>
+ </div>
+</section>
+<section id="studySummary" class="wrap" aria-label="CodeWorld-Bench"></section>
+<section id="film" aria-labelledby="filmTitle">
+  <div class="feature">
+    <div class="feature-media">
+    <div class="feature-screen">
+      <video id="featureVideo" lang="en" playsinline preload="none" data-preview="assets/film/Gallery.jpg" aria-labelledby="filmTitle" data-film="assets/film/CodeWorld-Bench.mp4">
+        <track kind="subtitles" label="English" srclang="en" data-track-src="assets/film/CW-Bench.en.vtt">
+        <track kind="subtitles" label="中文" srclang="zh" data-track-src="assets/film/CW-Bench.zh.vtt">
+      </video>
+      <button id="featureStart" type="button"><span aria-hidden="true">▶</span><span data-i18n="film.play">Play film</span> <time>02:00</time></button>
+    </div>
+    <div id="featureCaption" aria-hidden="true"></div>
+    </div>
+    <div class="feature-info">
+      <p id="featureAudio" role="status" hidden data-i18n="film.audio">Playback stalled and resumed muted. Use the volume control to restore sound.</p>
+      <p class="reel-label" data-i18n="film.label">ENGLISH NARRATION　 /　 02:00</p>
+      <h2 id="filmTitle" data-i18n-html="film.title">If the film looks right,<br><em>did the code work?</em></h2>
+      <div class="feature-chapters">
+        <button data-start="0"><time>00:00</time><span data-i18n="film.trace">Trace one requirement</span></button>
+        <button data-start="48"><time>00:48</time><span data-i18n="film.code">12 coding configurations</span></button>
+        <button data-start="63"><time>01:03</time><span data-i18n="film.video">How much does a guide help?</span></button>
+        <button data-start="75"><time>01:15</time><span data-i18n="film.edit">Change one event</span></button>
+      </div>
+    </div>
+    <div class="feature-links">
+      <a href="assets/film/scores.csv" download data-i18n="film.csv">Film data · CSV ↓</a>
+      <a href="assets/film/CW-Bench_Poster.png" target="_blank" rel="noopener" data-i18n="film.poster">Poster ↗</a>
+      <a href="assets/film/CW-Bench.en.srt" download data-i18n="film.sub">English subtitles · SRT ↓</a>
+      <a href="assets/film/CW-Bench.zh.srt" download data-i18n="film.zhSub">Chinese subtitles · SRT ↓</a>
+      <a href="assets/film/CodeWorld-Bench.mp4" download data-i18n="film.save">Film · MP4 ↓</a>
+    </div>
+    <p id="featureError" hidden role="alert" data-i18n="film.error">Playback unavailable. Try the MP4 link.</p>
+  </div>
+</section>
+<section id="reel" aria-labelledby="reelTitle">
+ <div class="reel-copy">
+  <span class="reel-label">SEEDANCE 2.5</span>
+  <h2 id="reelTitle"><span lang="en">Where worlds become <em>film.</em></span><span lang="zh">从三维世界到<em>生成影片</em></span></h2>
+ </div>
+ <div class="curve">
+  <div id="wings"></div>
+  <div class="screen6">
+   <video muted loop playsinline preload="none"></video><video muted loop playsinline preload="none"></video>
+   <div class="split-labels"><span lang="en">Author guide</span><span lang="zh">作者引导</span><span lang="en">Guided film</span><span lang="zh">引导成片</span></div>
+   <div id="seam" aria-hidden="true"><i>↔</i></div>
+   <input id="mix6" aria-label="Guide / film · 引导与成片" type="range" value="42">
+  </div>
+ </div>
+ <div class="transport6">
+  <button id="back6" aria-label="Previous / 上一个">←</button>
+  <button id="run6"></button>
+  <button id="next6" aria-label="Next / 下一个">→</button>
+  <button id="inspect6"><small></small><strong></strong> ↗</button>
+  <output></output>
+ </div>
+</section>
+
+<!-- 02 · GAP -->
+<section class="section gap" id="gap" data-section="02" data-label="The gap">
+  <div class="section-head">
+    <p class="kicker" data-num="02"><span data-i18n="gap.kicker">Single-event edit</span></p>
+    <div class="head-grid">
+      <h2 class="display reveal" data-i18n-html="gap.title">When should the<br><em>gate close?</em></h2>
+      <p class="lede reveal"><span data-i18n="gap.intro">The gate must stay open until the cart clears it. Kling v4 gets the same request and opening image twice. We change only when the gate closes in the program. Both films follow their guides. Only one follows the request.</span></p>
+    </div>
+  </div>
+
+
+  <figure id="gateCase" class="reveal" data-frame="96" aria-labelledby="gateTitle">
+    <div class="gate-tools">
+      <a id="gateTitle" class="jump" href="#calibration"><span data-i18n="gate.title">Checkout gate · Results</span> <i>↘</i></a>
+      <div class="gate-clock" role="group" aria-label="Frame time / 观察时刻">
+        <button type="button" data-frame="72" aria-pressed="false">3.00 s</button>
+        <button type="button" data-frame="96" aria-pressed="true">4.00 s</button>
+        <button type="button" data-frame="167" aria-pressed="false">6.96 s</button>
+      </div>
+    </div>
+    <div class="gate-grid">
+      <div class="gate-arm"><b data-i18n="gate.arm0">Original guide</b>
+        <div class="gate-shot" data-zoom><img src="assets/paper/gate/p0-96.png" width="640" height="360" loading="lazy" data-stream="p0" alt="Original guide · Guide"><span data-i18n="gate.p0">Guide</span></div>
+        <div class="gate-shot" data-zoom><img src="assets/paper/gate/v0-96.png" width="640" height="360" loading="lazy" data-stream="v0" alt="Original guide · Kling v4"><span data-i18n="gate.v0">Kling v4</span></div>
+      </div>
+      <div class="gate-arm"><b data-i18n="gate.arm1">Edited guide</b>
+        <div class="gate-shot" data-zoom><img src="assets/paper/gate/p1-96.png" width="640" height="360" loading="lazy" data-stream="p1" alt="Edited guide · Guide"><span data-i18n="gate.p1">Guide</span></div>
+        <div class="gate-shot" data-zoom><img src="assets/paper/gate/v1-96.png" width="640" height="360" loading="lazy" data-stream="v1" alt="Edited guide · Kling v4"><span data-i18n="gate.v1">Kling v4</span></div>
+      </div>
+    </div>
+    <figcaption aria-live="polite">
+      <span hidden data-at="72" data-i18n="gate.72">At 3 seconds the cart is still in the lane. Both gates are open.</span>
+      <span data-at="96" data-i18n="gate.96">At 4 seconds the cart is still in the way. The edited guide and its film already show a closed gate.</span>
+      <span hidden data-at="167" data-i18n="gate.167">Just before 7 seconds both carts have cleared the gate. The endings agree even though the order of events differs.</span>
+    </figcaption>
+  </figure>
+
+</section>
+
+<!-- 03 · PIPELINE -->
+<section class="section pipeline" id="pipeline" data-section="03" data-label="Pipeline">
+  <div class="section-head">
+    <p class="kicker" data-num="03"><span data-i18n="pipe.kicker">The pipeline</span></p>
+    <div class="head-grid">
+      <h2 class="display reveal" data-i18n-html="pipe.title">Follow <em>one pass.</em></h2>
+      <p class="lede reveal" data-i18n="pipe.lede">In this archived football play, the far-side runner must start before the first pass arrives. Trace that event through the program, guide and three Seedance films.</p>
+    </div>
+  </div>
+
+  <div class="stage-shell reveal">
+    <div class="stage-rail" role="tablist" aria-label="Pipeline stages">
+      <button class="stage-tab is-active" role="tab" aria-selected="true" data-stage="0"><span>01</span><b data-i18n="pipe.t1">Public inputs</b></button>
+      <button class="stage-tab" role="tab" aria-selected="false" data-stage="1"><span>02</span><b data-i18n="pipe.t2">Author take</b></button>
+      <button class="stage-tab" role="tab" aria-selected="false" data-stage="2"><span>03</span><b data-i18n="pipe.t3">Author world</b></button>
+      <button class="stage-tab" role="tab" aria-selected="false" data-stage="3"><span>04</span><b data-i18n="pipe.t4">Agent world</b></button>
+      <button class="stage-tab" role="tab" aria-selected="false" data-stage="4"><span>05</span><b data-i18n="pipe.t5">Generation</b></button>
+      <button class="stage-tab" role="tab" aria-selected="false" data-stage="5"><span>06</span><b data-i18n="pipe.t6">Scorecard</b></button>
+    </div>
+
+    <div class="stage-body">
+      <div class="stage-media">
+        <img class="stage-shot is-active" data-stage-media="0" src="assets/img/opening.png" loading="lazy" alt="SP-FB-01">
+        <video class="stage-shot stage-video" data-stage-media="1" muted loop playsinline preload="none" data-preview="assets/img/kick-ue.jpg" data-src="assets/current/SP-FB-01-ue.mp4" aria-describedby="stageCap"></video>
+        <video class="stage-shot stage-video" data-stage-media="2" muted loop playsinline preload="none" data-preview="assets/img/kick-gt-fine.jpg" data-src="assets/review/SP-FB-01-proxy.mp4" aria-describedby="stageCap"></video>
+        <video class="stage-shot stage-video" data-stage-media="3" muted loop playsinline preload="none" data-preview="assets/img/kick-coding-fine.jpg" data-src="assets/review/SP-FB-01-gpt-6.2-sol-white.mp4" aria-describedby="stageCap"></video>
+        <video class="stage-shot stage-video" data-stage-media="4" muted loop playsinline preload="none" data-preview="assets/img/kick-gt-fine-Seedance.jpg" data-src="assets/review/SP-FB-01-Seedance-guided.mp4" aria-describedby="stageCap"></video>
+        <div class="stage-shot" data-stage-media="5" id="checks" inert></div>
+        <button id="stagePlay" hidden></button>
+        <span class="stage-badge" id="stageBadge" data-i18n="pipe.public">PUBLIC</span>
+        <span class="stage-cap" id="stageCap" data-i18n="pipe.cap0">SP-FB-01   /   Opening frame</span>
+      </div>
+
+      <div class="stage-panels">
+        <div class="stage-panel is-active" data-stage-panel="0">
+          <h3 data-i18n="pipe.h0">When does the run start?</h3>
+          <p data-i18n="pipe.p0">Three players in white attack two defenders. Watch the far-side player, C. The request calls for C to start running before B receives the ball. The agent sees this request and the opening frame. The scoring rules stay private.</p>
+          <ul class="chips"><li data-i18n="pipe.c0a">q · plain text</li><li>I₀ · PNG</li><li data-i18n="pipe.c0b">9 checks · R04</li></ul>
+        </div>
+        <div class="stage-panel" data-stage-panel="1">
+          <h3 data-i18n="pipe.h1">Watch the reference play</h3>
+          <p data-i18n="pipe.p1">The author records the play in Unreal Engine. Look for the first pass in the middle and the run outside the defender. The opening frame sets the camera and the lineup.</p>
+          <ul class="chips"><li data-i18n="pipe.c1a">engine reference</li><li>0 s · I₀</li><li data-i18n="pipe.c1b">appearance reference</li></ul>
+        </div>
+        <div class="stage-panel" data-stage-panel="2">
+          <h3 data-i18n="pipe.h2">Strip the pitch down to motion</h3>
+          <p data-i18n="pipe.p2">The author rebuilds the move in Three.js. The fine white render makes it easier to follow the ball and compare the runner’s starting time with the first reception.</p>
+          <ul class="chips"><li data-i18n="pipe.c2a">textured</li><li data-i18n="pipe.c2b">fine / mid / coarse white</li><li data-i18n="pipe.c2c">same camera, same clock</li></ul>
+        </div>
+        <div class="stage-panel" data-stage-panel="3">
+          <h3 data-i18n="pipe.h3">Replay the agent’s code</h3>
+          <p data-i18n="pipe.p3">GPT-6.2 Sol writes a seekable Three.js scene from the request and first frame. We can query the players’ positions in the program (W) and check whether the camera shows the run in its white guide (P).</p>
+          <ul class="chips"><li data-i18n="pipe.c3a">fresh session</li><li data-i18n="pipe.c3b">GPT-6.2 Sol</li><li data-i18n="pipe.c3c">frozen source</li></ul>
+        </div>
+        <div class="stage-panel" data-stage-panel="4">
+          <h3 data-i18n="pipe.h4">Give the video model a guide</h3>
+          <p data-i18n="pipe.p4">Seedance receives the request and first frame. Guided runs also include a video and instructions to follow its camera, motion and event order. This film uses the author’s guide.</p>
+          <ul class="chips"><li data-i18n="pipe.c4a">direct</li><li data-i18n="pipe.c4b">author P*</li><li data-i18n="pipe.c4c">agent P</li></ul>
+        </div>
+        <div class="stage-panel" data-stage-panel="5">
+          <h3 data-i18n="pipe.h5">Did the run start in time?</h3>
+          <p data-i18n="pipe.p5">In R04, the direct film shows a goal but the early run is unclear. With the author guide, the run is clear but the goal is uncertain. Select a check to replay all three. Sol has no R04 verdicts.</p>
+          <ul class="chips"><li>W · P · V</li><li>E<sub>cond</sub> · E<sub>ref</sub></li><li data-i18n="pipe.c5">R04 · ✓ pass · × fail · ? unresolved</li></ul>
+        </div>
+        <button id="stageNext" class="jump"></button>
+      </div>
+    </div>
+  </div>
+
+  <details class="extra"><summary><span data-i18n="extra.flow">Full workflow diagram</span></summary>
+  <figure class="diagram flow-fig" id="fig1">
+    <div class="diagram-head">
+      <span class="plate-tag" data-i18n="fig1.tag">From request to readout</span>
+    </div>
+    <div class="flow">
+      <div class="flow-row">
+        <span class="flow-label" data-i18n="fig1.r1">01 · input</span>
+        <button class="node w" data-fig-stage="0"><b>q</b><span data-i18n="fig1.qs">request · public</span></button>
+        <span class="link"></span>
+        <button class="node w" data-fig-stage="0"><b>I₀</b><span data-i18n="fig1.i0s">opening frame</span></button>
+        <span class="flow-status pub" data-i18n="fig1.public">PUBLIC</span>
+      </div>
+      <div class="flow-row">
+        <span class="flow-label" data-i18n="fig1.r2">02 · author take</span>
+        <button class="node" data-fig-stage="1"><b data-i18n="fig1.ue">UE scene</b><span data-i18n="fig1.ues">real engine</span></button>
+        <span class="link"></span>
+        <button class="node" data-fig-stage="1"><b data-i18n="fig1.take">Signed-off take</b><span data-i18n="fig1.takes">camera + clock</span></button>
+        <span class="flow-status priv" data-i18n="fig1.private">PRIVATE</span>
+      </div>
+      <div class="flow-row">
+        <span class="flow-label" data-i18n="fig1.r3">03 · author world</span>
+        <button class="node p" data-fig-stage="2"><b data-i18n="fig1.aw">Three.js world</b><span data-i18n="fig1.aws">same camera, same clock</span></button>
+        <span class="link"></span>
+        <button class="node p" data-fig-stage="2"><b>P*</b><span data-i18n="fig1.pstars">white / textured</span></button>
+        <span class="flow-status ref" data-i18n="fig1.ref">REFERENCE</span>
+      </div>
+      <div class="flow-row">
+        <span class="flow-label" data-i18n="fig1.r4">04 · agent world</span>
+        <button class="node" data-fig-stage="3"><b data-i18n="fig1.agent">Fresh agent</b><span data-i18n="fig1.agents">per-run budget</span></button>
+        <span class="link"></span>
+        <button class="node" data-fig-stage="3"><b data-i18n="fig1.replay">Replayed source</b><span data-i18n="fig1.replays">frozen, readback</span></button>
+        <span class="link"></span>
+        <div class="node p"><b>P</b><span data-i18n="fig1.ps">rendered guide</span></div>
+        <span class="flow-status" data-i18n="fig1.frozen">FROZEN</span>
+      </div>
+      <div class="flow-row">
+        <span class="flow-label" data-i18n="fig1.r5">05 · generation</span>
+        <div class="cluster">
+          <button class="node v" data-fig-stage="4"><b data-i18n="fig1.direct">Direct</b><span data-i18n="fig1.directs">q + I₀</span></button>
+          <button class="node v" data-fig-stage="4"><b data-i18n="fig1.aproxy">Author guide</b><span data-i18n="fig1.aproxys">q + I₀ + P*</span></button>
+          <button class="node v" data-fig-stage="4"><b data-i18n="fig1.gproxy">Agent guide</b><span data-i18n="fig1.gproxys">q + I₀ + P</span></button>
+        </div>
+        <span class="link"></span>
+        <button class="node v film-node" data-fig-stage="4"><b data-i18n="fig1.v">Film V</b><span data-i18n="fig1.vs">one draw</span></button>
+      </div>
+      <div class="flow-row">
+        <span class="flow-label" data-i18n="fig1.r6">06 · reading</span>
+        <div class="cluster">
+          <div class="node w tight"><b>W</b><span data-i18n="fig1.ws">program</span></div>
+          <div class="node p tight"><b>P</b><span data-i18n="fig1.prs">guide</span></div>
+          <div class="node v tight"><b>V</b><span data-i18n="fig1.vvs">film task</span></div>
+          <div class="node e tight"><b>E<sub>cond</sub></b><span data-i18n="fig1.es">fidelity</span></div>
+        </div>
+        <span class="link"></span>
+        <button class="node score" data-fig-stage="5"><b data-i18n="fig1.score">Scorecard</b><span data-i18n="fig1.scores">per requirement</span></button>
+      </div>
+    </div>
+    <div class="flow-legend">
+      <span><i class="lg w"></i><span data-i18n="fig1.lw">W · program</span></span>
+      <span><i class="lg p"></i><span data-i18n="fig1.lp">P · guide</span></span>
+      <span><i class="lg v"></i><span data-i18n="fig1.lv">V · film task</span></span>
+      <span><i class="lg e"></i><span data-i18n="fig1.le">E<sub>cond</sub> · guide fidelity</span></span>
+      <span class="flow-legend-note" data-i18n="fig1.rail">dashed rail = handoff</span>
+    </div>
+  </figure>
+  </details>
+</section>
+
+<!-- 04 · COMPARE -->
+<section class="section compare" id="compare" data-section="04" data-label="Same clock">
+  <div class="section-head">
+    <p class="kicker" data-num="04"><span data-i18n="cmp.kicker">Same world, same clock</span></p>
+    <div class="head-grid">
+      <h2 class="display reveal" data-i18n-html="cmp.title">One camera. <em>Three views.</em></h2>
+      <p class="lede reveal" data-i18n="cmp.lede">CAM-004 · 14.75 s. Pick a frame to move all three views together. At three seconds the camera should be under the chairs.</p>
+    </div>
+  </div>
+
+  <div class="compare-shell reveal" id="compareShell">
+    <div class="compare-grid">
+      <figure class="cmp-tile">
+        <video muted playsinline preload="metadata" data-preview="assets/video/CAM-004-ue.jpg" data-src="assets/video/CAM-004-ue.mp4"></video>
+        <figcaption><span class="tag">UE</span><b data-i18n="cmp.ue">Unreal reference</b><span class="tc" data-tc>0.00 s</span></figcaption>
+      </figure>
+      <figure class="cmp-tile">
+        <video muted playsinline preload="metadata" data-preview="assets/video/CAM-004-white.jpg" data-src="assets/video/CAM-004-white.mp4"></video>
+        <figcaption><span class="tag ghost">P*</span><b data-i18n="cmp.white">White guide · fine</b><span class="tc" data-tc>0.00 s</span></figcaption>
+      </figure>
+      <figure class="cmp-tile">
+        <video muted playsinline preload="metadata" data-preview="assets/video/CAM-004-tex.jpg" data-src="assets/video/CAM-004-tex.mp4"></video>
+        <figcaption><span class="tag">P*</span><b data-i18n="cmp.tex">Textured guide</b><span class="tc" data-tc>0.00 s</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="transport">
+      <button class="play-btn" id="cmpPlay" type="button" aria-label="Play">
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </button>
+      <div class="scrub-wrap">
+        <input id="cmpScrub" type="range" min="0" max="14.75" step="0.01" value="0" aria-label="Timeline">
+        <div class="scrub-marks" aria-hidden="true"><span>0 s</span><span>2–4 s</span><span>14.75 s</span></div>
+      </div>
+      <div class="transport-right">
+        <span class="sync-dot" id="syncDot"></span><span id="syncLabel" data-i18n="cmp.synced">3 / 3 synced</span>
+        <button class="ghost-btn" id="ghostBtn" type="button" aria-pressed="false" data-i18n="cmp.ghost">Ghost white over textured</button>
+      </div>
+    </div>
+  </div>
+  <div class="cue-strip"><button data-cue="0"><img loading="lazy" src="assets/img/cam-0.jpg" alt=""><b>00:00</b><span data-i18n="cue.0">Opening</span></button>
+<button data-cue="3"><img loading="lazy" src="assets/img/cam-3.jpg" alt=""><b>00:03</b><span data-i18n="cue.3">Under seats</span></button>
+<button data-cue="6"><img loading="lazy" src="assets/img/cam-6.jpg" alt=""><b>00:06</b><span data-i18n="cue.6">Rise</span></button>
+<button data-cue="9"><img loading="lazy" src="assets/img/cam-9.jpg" alt=""><b>00:09</b><span data-i18n="cue.9">Windows</span></button>
+<button data-cue="12"><img loading="lazy" src="assets/img/cam-12.jpg" alt=""><b>00:12</b><span data-i18n="cue.12">Blue wall</span></button>
+<button data-cue="14"><img loading="lazy" src="assets/img/cam-14.jpg" alt=""><b>00:14</b><span data-i18n="cue.14">Return</span></button>
+</div>
+  <p class="note reveal" data-i18n="cmp.note">Archive example · 354 frames at 24 fps. The two renders share a camera path, clock and scene state. Input files can differ by generator.</p>
+</section>
+
+<!-- 05 · GALLERY -->
+<section class="section gallery" id="gallery" data-section="05" data-label="Gallery">
+  <div class="section-head">
+    <p class="kicker" data-num="05"><span data-i18n="gal.kicker">Film library</span></p>
+    <div class="head-grid">
+      <h2 class="display reveal" data-i18n-html="gal.title">Inside <em>49 settings.</em></h2>
+      <p class="lede reveal" data-i18n="gal.lede">Explore 360 direct and author-guided films and 372 agent-guided films. We show the paper’s weighted Task score for 642 matching films. The earlier R01 and R04 checks remain separate.</p>
+    </div>
+  </div>
+  <div id="library"></div>
+  <details class="extra" id="legacy"><summary><span lang="en">Six-scene archive · draggable splits</span><span lang="zh">六场景存档 · 拖动对照</span></summary>
+  <div class="scene-list"><button data-scene="SP-FB-01" aria-pressed="false"><img loading="lazy" src="assets/img/mini-0.jpg" alt=""><span data-i18n="scene.0">Football</span></button>
+<button data-scene="UE50-042" aria-pressed="false"><img loading="lazy" src="assets/img/mini-1.jpg" alt=""><span data-i18n="scene.1">Laboratory</span></button>
+<button data-scene="CAM-004" aria-pressed="false"><img loading="lazy" src="assets/img/mini-2.jpg" alt=""><span data-i18n="scene.2">Restaurant</span></button>
+<button data-scene="UE50-046" aria-pressed="false"><img loading="lazy" src="assets/img/mini-3.jpg" alt=""><span data-i18n="scene.3">Access control</span></button>
+<button data-scene="UE50-015" aria-pressed="false"><img loading="lazy" src="assets/img/mini-4.jpg" alt=""><span data-i18n="scene.4">Apartment</span></button>
+<button data-scene="S32" aria-pressed="false"><img loading="lazy" src="assets/img/mini-5.jpg" alt=""><span data-i18n="scene.5">Office</span></button>
+</div>
+  <div class="filters gallery-filters reveal" role="group" aria-label="Gallery filters">
+    <button class="filter" data-scene=""><span data-i18n="gal.reset">All scenes</span></button>
+    <button class="filter" id="highlights" aria-pressed="true"><span data-i18n="gal.picks">Highlights</span><span class="f-count">6</span></button>
+    <button class="filter" data-gfilter="all" aria-pressed="false"><span data-i18n="gal.all">All pairs</span><span class="f-count">15</span></button>
+    <button class="filter" data-gfilter="author" aria-pressed="false"><span data-i18n="gal.author">Author guide</span><span class="f-count">7</span></button>
+    <button class="filter" data-gfilter="direct" aria-pressed="false"><span data-i18n="gal.direct">Direct</span><span class="f-count">7</span></button>
+    <button class="filter" data-gfilter="render" aria-pressed="false"><span data-i18n="gal.render">Render</span><span class="f-count">1</span></button>
+  </div>
+
+  <p class="collection-note" data-i18n="gal.scope">This six-scene archive uses earlier materials. Access control shows a textured render. Switching detail changes only the left view and keeps the right clip fixed.</p>
+  <div class="gallery-grid" id="galleryGrid"></div>
+  <button id="expandPairs" class="jump"></button>
+  </details>
+</section>
+
+<!-- 06 · EVIDENCE -->
+<section class="section evidence" id="evidence" data-section="06" data-label="Evidence">
+  <div class="section-head">
+    <p class="kicker" data-num="06"><span data-i18n="ev.kicker">Evidence</span></p>
+    <div class="head-grid">
+      <h2 class="display reveal" data-i18n-html="ev.title">What the ending <em>misses.</em></h2>
+      <p class="lede reveal"><span data-i18n="ev.intro">Using observations across frames, the reader found that all 40 controls and 37 edited-guide films met the selected end-state checks. Of those 77 films, 31 contained a process error, all in the edited group.</span></p>
+    </div>
+  </div>
+
+  <div class="process-shell">
+    <div class="process-copy reveal">
+      <div class="big-stat"><b id="dotCount">0</b><span data-i18n="ev.pass">films meeting end-state checks</span></div>      <ul class="dot-legend">
+        <li><button data-subset="pass" aria-pressed="false"><i class="lg pass"></i><span data-i18n="ev.l1">requested event</span><b>46</b></button></li>
+        <li><button data-subset="bad" aria-pressed="false"><i class="lg bad"></i><span data-i18n="ev.l2">specified error</span><b>30</b></button></li>
+        <li><button data-subset="other" aria-pressed="false"><i class="lg other"></i><span data-i18n="ev.l3">other process error</span><b>1</b></button></li>
+      </ul>
+      <p data-i18n="ev.p1">Select a group to highlight its films. Of the 31 edited films with the specified error, 30 still passed the end-state check. One more film passed with a different process error.</p>
+      <div class="stat-inline"><b>80</b><span data-i18n="ev.p2">films · 10 edits × 4 generators × 2 conditions</span></div>
+    </div>
+    <div class="dot-field-wrap reveal">
+      <div class="dot-field" id="dotField" aria-label="77 films with the selected end state, including 31 process errors"></div>
+      <div class="dot-tip" id="dotTip" role="status" data-i18n="ev.tip">Correct end state · process error</div>
+    </div>
+  </div>
+
+  <div class="evidence-grid">
+    <figure class="plate reveal" data-zoom>
+      <div class="plate-head"><span class="plate-tag" data-i18n="ev.plateTag">Figure 14 · Event order</span></div>
+      <img src="assets/paper/pastry.png" alt="Two guides and paired Kling and Seedance films showing the order of the pastry change and coffee removal" loading="lazy">
+      <figcaption data-i18n="ev.plateCap">Change the pastry, then remove the front coffee. The edited guide removes it early. Kling repeats the error. Seedance keeps the requested order but loses the plate. Select the image to enlarge.</figcaption>
+      <a class="replay-edit" href="#film" data-i18n="ev.clip">▶ Watch the edit at 01:15</a>
+    </figure>
+
+    <div class="attr-block reveal" id="attribution">
+      <div class="attr-head">
+        <p class="kicker"><span data-i18n="attr.kicker">Agent white guides · Table 11</span></p>
+        <h3 data-i18n-html="attr.title">When do failures <em>recur?</em></h3>
+        <p data-i18n="attr.lede">For 53 requirements in 27 scenes, some programs and their projections both fail, while others both pass. Compare the weighted video failure rates on the same events.</p>
+      </div>
+      <div class="matrix" role="group" aria-label="Video failure rates by execution and projection outcome">
+        <span class="axis-y" data-i18n="attr.y">Rows · video outcome</span>
+        <span class="axis-x" data-i18n="attr.x">Columns · upstream checks</span>
+        <button class="cell retained is-active" data-cell="retained">
+          <span class="cell-name" data-i18n="attr.retained">Task fails</span><b>36.52%</b><span class="cell-note" data-i18n="attr.retainedN">W ×  P ×</span>
+        </button>
+        <button class="cell lost" data-cell="lost">
+          <span class="cell-name" data-i18n="attr.lost">Task fails</span><b>15.18%</b><span class="cell-note" data-i18n="attr.lostN">W ✓  P ✓</span>
+        </button>
+        <button class="cell copied" data-cell="copied">
+          <span class="cell-name" data-i18n="attr.copied">+ content pass</span><b>17.18%</b><span class="cell-note" data-i18n="attr.copiedN">W ×  P ×</span>
+        </button>
+        <button class="cell repaired" data-cell="repaired">
+          <span class="cell-name" data-i18n="attr.repaired">+ content pass</span><b>5.37%</b><span class="cell-note" data-i18n="attr.repairedN">W ✓  P ✓</span>
+        </button>
+      </div>
+      <div class="cell-detail" id="cellDetail" aria-live="polite">
+        <p data-i18n="attr.d0">When both upstream checks fail, the video fails the same requirement 21.34 percentage points more often than when both pass. The 95% interval is 12.22 to 31.25 points.</p>
+      </div>
+      <p class="attr-note" data-i18n="attr.note">W checks execution and P checks the projection. The lower row also requires a content match. A shared failure alone cannot establish error transfer.</p>
+    </div>
+  </div>
+
+  <details class="extra"><summary><span data-i18n="extra.examples">View the benchmark overview</span></summary>
+  <figure class="plate plate-wide" data-zoom>
+    <div class="plate-head"><span class="plate-tag" data-i18n="ev.plate2Tag">Figure 1 · Following an event from code to video</span></div>
+    <img src="assets/paper/pipeline.png" alt="Program execution, camera visibility and video evaluation" loading="lazy">
+    <figcaption data-i18n="ev.plate2Cap">Replay the program, check what the camera captures, then compare the video with both the request and the rendered guide.</figcaption>
+  </figure>
+  </details>
+</section>
+
+<!-- 07 · RESULTS -->
+<section class="section results" id="results" data-section="07" data-label="Results">
+  <div id="paperResults" class="wrap"></div>
+</section>
+
+<!-- 08 · FINDINGS -->
+<section class="section findings" id="findings" data-section="08" data-label="Findings">
+  <div class="section-head">
+    <p class="kicker" data-num="08"><span data-i18n="find.kicker">Findings</span></p>
+    <div class="head-grid">
+      <h2 class="display reveal" data-i18n-html="find.title">How does a guide <em>shape the film?</em></h2>
+      <p class="lede reveal" data-i18n="find.lede">Replaying a program tells us whether an action went wrong or the camera missed it. Comparing the video with both the request and the guide shows which actions and errors carried through.</p>
+    </div>
+  </div>
+  <div class="findings-list">
+    <article class="finding reveal">
+      <span class="f-no">01</span>
+      <h3 data-i18n="find.h1">With a guide, more videos get every action right.</h3>
+      <p data-i18n="find.p1">For six generators, untextured agent guides raised mean Task by 25.17 points over direct generation, about 68% of the gain from reference guides. In 36 settings, the share of videos passing every primary event rose from 7.41% to 32.55%.</p>
+      <a href="#gain" class="f-src" data-i18n="find.s1">Guide gains</a>
+    </article>
+    <article class="finding reveal">
+      <span class="f-no">02</span>
+      <h3 data-i18n="find.h2">The leading generator depends on who plans the shot.</h3>
+      <p data-i18n="find.p2">On the same 39 scenes, SolarRenderer led with untextured reference guides. When nine coding agents supplied the guides, SolarRenderer led with two agents, Kling v4 with five and Seedance 2.5 with two.</p>
+      <a href="#guideComparison" class="f-src" data-i18n="find.s2">Rankings</a>
+    </article>
+    <article class="finding reveal">
+      <span class="f-no">03</span>
+      <h3 data-i18n="find.h3">A video can follow the guide and still violate the request.</h3>
+      <p data-i18n="find.p3">The request said to keep the gate open until the cart cleared it. When the program closed it early, all four generators followed suit. Across ten controlled edits, the specified error appeared in 31 of 40 edited-guide videos and none of the 40 controls.</p>
+      <a href="#calibration" class="f-src" data-i18n="find.s3">Edited guides</a>
+    </article>
+  </div>
+</section>
+</main>
+<dialog id="screening" aria-labelledby="filmName"></dialog>
+
+<footer class="footer" id="footer">
+  <div class="footer-top">
+    <p class="footer-mark">CW–Bench</p>
+    <p class="footer-line" data-i18n="foot.line">Evaluating the full pipeline from scene programs to generated videos.</p>
+  </div>
+  <div class="footer-grid">
+    <div class="cite">
+      <p class="micro-label" data-i18n="foot.cite">Cite CodeWorld-Bench</p>
+      <pre id="bibtex">@techreport{yang2026codeworldbench,
+  title       = {{CodeWorld-Bench}},
+  author      = {Yang, Yunqiao and
+                Liu, Yuhao and
+                Yuan, Jiale and
+                Guo, Rongjin and
+                Liang, Dong and
+                Wang, Yanghao and
+                Leung, Ka Chun and
+                Kuang, Yiling and
+                Wang, Hongrui and
+                Liu, Rui and
+                Li, Hongsheng},
+  institution = {Huawei Research and CUHK MMLab},
+  year        = {2026},
+  url         = {https://yimu-vidgen.github.io/CodeWorld-Bench/}
+}</pre>
+      <button class="copy-btn" id="copyCite" type="button"><span data-i18n="foot.copy">Copy BibTeX</span><span class="copy-state" data-i18n="foot.copied">Copied</span></button>
+    </div>
+    <div class="foot-links">
+      <p class="micro-label" data-i18n="foot.explore">Explore</p>
+      <a href="https://github.com/YiMu-VidGen/CodeWorld-Bench" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://yimu-vidgen.github.io/" target="_blank" rel="noopener">YiMu ↗</a>
+      <a href="#film" data-i18n="nav.film">Film</a>
+      <a href="#pipeline" data-i18n="nav.pipeline">Pipeline</a>
+      <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+      <a href="#evidence" data-i18n="nav.evidence">Evidence</a>
+      <a href="#results" data-i18n="nav.results">Results</a>
+    </div>
+    <div class="foot-meta">
+      <p class="micro-label" data-i18n="foot.provenance">Provenance</p>
+      <p data-i18n="foot.p1">The cover spans six scenes and seven settings. Of 494 outputs, 353 match the paper and 48 carry R04 checks. These groups overlap. The gallery shares 103 films with the cover.</p>
+      <p data-i18n="foot.p2">The paper reports separate construction and generation studies. The gallery contains selected media and earlier review editions. Its counts do not define the paper’s sample sizes.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="foot.rights">CW-Bench · research preview</span>
+    <a href="#overview" data-i18n="foot.top">Back to top ↑</a>
+  </div>
+</footer>
+
+<dialog id="replays" aria-labelledby="reviewTitle">
+  <header><span>SP-FB-01　/　R04　/　Seedance</span><button id="reviewClose" aria-label="Close">×</button></header>
+  <h3 id="reviewTitle"></h3>
+  <div id="reviewFrames"></div>
+  <div class="review-scrub">
+    <button id="reviewPlay"></button>
+    <input type="range" min="0" max="6" step="0.001" value="0" id="reviewTime" aria-labelledby="reviewTitle">
+    <output id="reviewClock" for="reviewTime"></output>
+  </div>
+  <p data-i18n="review.note">Sample times and item verdicts come from the R04 archive. The weighted paper score covers the full film. A dash means this archive has no verdict.</p>
+</dialog>
+
+<!-- CASE DIALOG -->
+<dialog class="case-dialog" id="caseDialog" aria-labelledby="dlgTitle">
+  <button class="dlg-close" id="dlgClose" type="button" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="dlg-media">
+    <div class="dlg-media-head"><span id="dlgMediaLabel">REFERENCE FRAME</span><span id="dlgMediaCode">CAM-004</span></div>
+    <video id="dlgVideo" controls playsinline preload="metadata"></video>
+    <button class="dlg-play" id="dlgPlay" type="button" aria-label="Play">
+      <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+    </button>
+    <img id="dlgImage" alt="">
+    <div class="dlg-tabs" role="tablist" aria-label="Media source">
+      <button class="dlg-tab is-active" data-src="ref" data-i18n="dlg.ref">Reference</button>
+      <button class="dlg-tab" data-src="ue" data-i18n="dlg.ue">UE take</button>
+      <button class="dlg-tab" data-src="white" data-i18n="dlg.white">White guide</button>
+      <button class="dlg-tab" data-src="tex" data-i18n="dlg.tex">Textured guide</button>
+    </div>
+    <div class="dlg-prov"><span class="micro-label" data-i18n="dlg.media">Media</span><p id="dlgProv"></p></div>
+  </div>
+  <div class="dlg-body">
+    <p class="dlg-code" id="dlgCode">CAM-004</p>
+    <h3 id="dlgTitle">Under four chairs</h3>
+    <p class="dlg-tag" id="dlgTag">Path topology</p>
+    <div class="dlg-ask">
+      <p class="micro-label" data-i18n="dlg.ask">The ask</p>
+      <p id="dlgAsk"></p>
+      <p class="dlg-original" id="dlgOriginal" lang="zh"></p>
+    </div>
+    <div class="dlg-watch">
+      <p class="micro-label" data-i18n="dlg.watch">What must be visible</p>
+      <ul id="dlgWatch"></ul>
+    </div>
+    <div class="dlg-foot">
+      <button class="dlg-nav" id="dlgPrev" type="button"><span>←</span> <span data-i18n="dlg.prev">Previous</span></button>
+      <span class="dlg-count" id="dlgCount">1 / 6</span>
+      <button class="dlg-nav" id="dlgNext" type="button"><span data-i18n="dlg.next">Next</span> <span>→</span></button>
+    </div>
+  </div>
+</dialog>
+
+<!-- PAIRED COMPARISON DIALOG -->
+<dialog class="case-dialog pair-dialog" id="galleryDialog" aria-labelledby="gdTitle">
+  <button class="dlg-close" id="gdClose" type="button" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="pair-media">
+    <div class="dlg-media-head">
+      <span data-i18n="pair.compare">Paired comparison</span>
+      <span id="gdHeadCode">CAM-004</span>
+    </div>
+    <div class="pair-stage" id="pairStage" data-cursor-label="DRAG">
+      <video id="gdWhite" class="split-left" muted loop playsinline preload="metadata" aria-label="White-model guide"></video>
+      <div class="split-right" id="gdRightWrap">
+        <video id="gdFilm" muted loop playsinline preload="metadata"></video>
+      </div>
+      <span class="split-line" aria-hidden="true"></span>
+      <div class="pair-divider" id="pairDivider" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Comparison divider">
+        <span class="pair-handle" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg>
+        </span>
+      </div>
+      <span class="split-lab left" id="gdWhiteLab" data-i18n="pair.white">WHITE MODEL</span>
+      <span class="split-lab right" id="gdRightLab">FILM</span>
+    </div>
+    <div class="pair-bar">
+      <button class="pair-play" id="gdPlay" type="button" aria-label="Play">
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </button>
+      <div class="lod-switch pair-lod" id="gdLod" role="group" aria-label="White model detail" hidden>
+        <span class="lod-name" data-i18n="lod.label">WHITE</span>
+        <button type="button" class="lod-btn" data-lod="fine" aria-pressed="true" title="Fine white" aria-label="Fine white">F</button>
+        <button type="button" class="lod-btn" data-lod="mid" aria-pressed="false" title="Mid white" aria-label="Mid white">M</button>
+        <button type="button" class="lod-btn" data-lod="coarse" aria-pressed="false" title="Coarse white" aria-label="Coarse white">C</button>
+      </div>
+      <span class="pair-time" id="gdDur">0:00 / 0:00</span>
+      <span class="pair-hint" data-i18n="pair.hint">Drag the line · arrow keys nudge</span>
+      <span class="pair-pct" id="pairPct">50 / 50</span>
+    </div>
+  </div>
+  <div class="dlg-body gd-body">
+    <p class="dlg-code" id="gdCode">CAM-004</p>
+    <h3 id="gdTitle">Under four chairs</h3>
+    <p class="dlg-tag" id="gdCase">Seedance 2.5 · author guide</p>
+    <dl class="gd-meta">
+      <div><dt data-i18n="gal.track">Condition</dt><dd id="gdTrack">q + I₀ + P*</dd></div>
+      <div><dt data-i18n="gal.model">Model / source</dt><dd id="gdModel">Seedance 2.5</dd></div>
+      <div><dt data-i18n="gal.duration">Duration</dt><dd id="gdDurValue">—</dd></div>
+      <div><dt data-i18n="pair.split">Split</dt><dd id="gdSplit">50 / 50</dd></div>
+    </dl>
+    <p class="gd-note" id="gdNote" data-i18n="gal.note">Archive comparison. The left render can change detail while the right clip stays fixed. The left side need not be the submitted guide. Direct films receive no guide.</p>
+    <div class="gd-actions">
+      <button class="btn btn-ghost gd-read" id="gdRead" type="button" data-i18n="gal.readCase">Read this case</button>
+    </div>
+    <div class="dlg-foot gd-foot">
+      <button class="dlg-nav" id="gdPrev" type="button"><span>←</span> <span data-i18n="dlg.prev">Previous</span></button>
+      <span class="dlg-count" id="gdCount">1 / 15</span>
+      <button class="dlg-nav" id="gdNext" type="button"><span data-i18n="dlg.next">Next</span> <span>→</span></button>
+    </div>
+  </div>
+</dialog>
+
+<!-- LIGHTBOX -->
+<dialog class="lightbox" id="lightbox" aria-label="Figure viewer">
+  <button class="dlg-close" id="lbClose" type="button" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <img id="lbImg" alt="">
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/review.js"></script>
+<script src="js/agents.js"></script>
+<script src="js/reel.js"></script>
+<script src="js/film-task.js"></script>
+<script src="js/task-display.js"></script>
+<script src="js/library.js"></script>
+<script src="js/paired.js"></script>
+<script src="js/space.js"></script>
+<script src="js/main.js"></script>
+<script src="js/film.js"></script>
+<script src="js/bench-data.js"></script>
+<script src="js/results.js"></script>
+<script src="js/aurora.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+/* Shared daylight palette. Restore the same roles inside the exhibition sections,
+   which each have their own local dark defaults. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f8fc;
+  --bg-2: #edf2f9;
+  --blue: #2354b4;
+  --orange: #a44219;
+  --paper: #fff;
+  --paper-ink: #152239;
+  --glass: rgb(255 255 255 / 87%);
+  --wash: #e6eefb;
+  --w: var(--blue);
+  --p: var(--orange);
+  --v: #6b419f;
+  --err: #b12e28;
+}
+:root[data-theme="light"],
+:root[data-theme="light"] #main :is(.section, #compare, #tracks),
+:root[data-theme="light"] #footer {
+  --page: var(--bg);
+  --tint: var(--bg-2);
+  --card: #fff;
+  --card-2: #ebf1fa;
+  --ink: #152239;
+  --ink-soft: #2c3d56;
+  --muted: #4e5e77;
+  --muted-2: #586881;
+  --burn: var(--orange);
+  --line: rgb(37 63 103 / 21%);
+  --line-ui: rgb(37 63 103 / 32%);
+  --line-soft: rgb(37 63 103 / 12%);
+}
+:root[data-theme="light"] #main :is(#compare, #tracks) { background: var(--bg-2); }
+:root[data-theme="light"] #main #pipeline { background: var(--bg); }
+:root[data-theme="light"] #main :is(#gap, #results),
+:root[data-theme="light"] #footer {
+  background: radial-gradient(ellipse 78% 420px at 80% 125px, #e4edfc, transparent), var(--page);
+}
+:root[data-theme="light"] ::selection { background: #c9dcff; color: #162744; }
+
+/* Navigation stays readable over both pages and photography. */
+:root[data-theme="light"] #nav {
+  --ink: #152239;
+  --muted: #40516d;
+  --line-ui: rgb(37 63 103 / 30%);
+  color: var(--ink);
+}
+:root[data-theme="light"] #nav.is-scrolled {
+  background: rgb(255 255 255 / 93%);
+  border-color: var(--line-soft);
+  box-shadow: 0 7px 28px -10px #182f551f;
+}
+:root[data-theme="light"] #nav .brand-word,
+:root[data-theme="light"] #nav .nav-side > * { color: var(--ink); }
+:root[data-theme="light"] #nav .nav-links a { color: var(--muted); }
+:root[data-theme="light"] #nav .nav-links a:is(:hover, .is-current) { color: var(--ink); }
+:root[data-theme="light"] #nav .nav-links a::after,
+:root[data-theme="light"] #nav .nav-progress span { background: var(--blue); }
+:root[data-theme="light"] #nav .nav-side > :is(:hover, [aria-expanded=true]) {
+  color: var(--blue);
+  background: #fff;
+  border-color: var(--blue);
+}
+:root[data-theme="light"] #nav .nav-cta:hover { background: var(--ink); color: white; border-color: var(--ink); }
+:root[data-theme="light"] #nav :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+@media (max-width:1080px) {
+  :root[data-theme="light"] #nav .nav-links.is-open {
+    background: #fff !important;
+    box-shadow: 0 18px 40px -16px #203e7140;
+    border: 1px solid var(--line);
+  }
+  :root[data-theme="light"] #nav .nav-links.is-open a.is-current { color: var(--blue) !important; }
+}
+
+/* The slider relights the models. Keep the controls on a light surface at any hour. */
+:root[data-theme="light"] #overview {
+  --hair: rgb(36 66 111 / 25%);
+  --hot: var(--orange);
+  --center: 73.3% 41.4%;
+  color: var(--ink);
+  background-color: var(--bg);
+}
+:root[data-theme="light"] #overview.portrait { --center: 50% 51.8%; }
+:root[data-theme="light"] #overview:not(.still) {
+  background: radial-gradient(ellipse 58% 73% at var(--center), #d7e6fe, transparent 78%),
+              linear-gradient(115deg, #fbfcff, #f3f7fe 70%, #f8faff);
+}
+:root[data-theme="light"] #overview .firmament { background: none; opacity: 1; }
+:root[data-theme="light"] #overview .firmament::before {
+  background: radial-gradient(ellipse 55% 56% at var(--center), #6c91d457, transparent);
+  opacity: var(--night);
+  animation: none;
+}
+:root[data-theme="light"] #overview .firmament::after {
+  background: radial-gradient(ellipse at 84% 64%, #ffbd8f80, transparent 45%);
+  opacity: var(--dusk);
+}
+:root[data-theme="light"] #overview .orbits {
+  mask-image: linear-gradient(90deg, transparent 46%, #000 56%),
+              linear-gradient(transparent 6%, #000 16%, #000 65%, transparent 78%);
+  mask-composite: intersect;
+}
+:root[data-theme="light"] #overview.portrait .orbits {
+  mask-image: linear-gradient(transparent 33%, #000 41%, #000 61%, transparent 71%);
+}
+:root[data-theme="light"] #overview:not(.still) #universe {
+  filter: drop-shadow(0 12px 10px rgb(41 67 119 / 15%));
+}
+:root[data-theme="light"] #overview .hero-caption { color: var(--muted); }
+:root[data-theme="light"] #overview .hero-caption b,
+:root[data-theme="light"] #overview .hero-caption b::after { background: #cc5524; box-shadow: none; }
+:root[data-theme="light"] #overview .cover-copy h1 { color: #101f3c; }
+:root[data-theme="light"] #overview .cover-copy p em,
+:root[data-theme="light"] #overview #context .key4,
+:root[data-theme="light"] #overview #steps [aria-current=true] b { color: var(--hot); }
+:root[data-theme="light"] #overview .noir,
+:root[data-theme="light"] #overview #study .opts button[aria-pressed=true] {
+  background: var(--ink);
+  color: #fff;
+}
+:root[data-theme="light"] #overview .noir { box-shadow: 0 7px 18px -7px #16366a55; }
+:root[data-theme="light"] #overview .noir:hover { background: var(--blue); }
+:root[data-theme="light"] #overview :is(#watchFilm, #currentWorld) { color: var(--ink-soft); }
+:root[data-theme="light"] #overview :is(.atlas-end, .portal span i, #steps button, #context small, .metric span, .opts b, #toolbar7 small) {
+  color: var(--muted);
+}
+:root[data-theme="light"] #overview #steps button[aria-current=true] { color: var(--ink); }
+:root[data-theme="light"] #overview .portal span { text-shadow: none; }
+:root[data-theme="light"] #overview .portal::after { display: none; }
+:root[data-theme="light"] #overview .portal.lit span { color: var(--blue); font-weight: 600; }
+:root[data-theme="light"] #overview #sequence7 button::after { background: #c65728; box-shadow: none; }
+:root[data-theme="light"] #overview .portal span::after { background: var(--blue); box-shadow: none; }
+:root[data-theme="light"] #overview #sequence7 [aria-current=true] { font-weight: 600; }
+:root[data-theme="light"] #overview #sunset::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, #e09132, #cd6146, #4768bb);
+}
+:root[data-theme="light"] #overview #sunset::-webkit-slider-thumb {
+  background: #fff; box-shadow: 0 0 0 1.5px #6a7891, 0 2px 5px #16366a45;
+}
+:root[data-theme="light"] #overview #slice { accent-color: var(--blue); }
+:root[data-theme="light"] #overview :is(#scanner, #expand7, #play4, #branch8, .controls8 select, #toolbar7 select, .criteria button) {
+  background: rgb(255 255 255 / 86%);
+  color: var(--ink);
+  border-color: var(--line-ui);
+}
+:root[data-theme="light"] #overview :is(#scanner, #expand7, #play4, .criteria button, select):hover,
+:root[data-theme="light"] #overview #scanner[aria-pressed=true] {
+  color: var(--blue);
+  background: #e1ecff;
+  border-color: var(--blue);
+}
+:root[data-theme="light"] #overview :is(#watchFilm, #steps button, #switchWorld button, #resetAtlas, #auto7, #motion, .portal):hover { color: var(--blue); }
+:root[data-theme="light"] #overview :is(#context pre, #code7) {
+  color: #1a4786;
+  background: rgb(255 255 255 / 94%);
+  border: 1px solid #b9cbe4;
+  box-shadow: 0 12px 30px -15px #1d407647;
+}
+:root[data-theme="light"] #overview #code7 b { color: var(--hot); }
+:root[data-theme="light"] #overview #code7 pre { color: inherit; }
+:root[data-theme="light"] #overview #tourBar i { background: var(--blue); }
+:root[data-theme="light"] #overview #frames7 figure,
+:root[data-theme="light"] #overview #monitor { box-shadow: 0 12px 36px -12px #203e7145; }
+:root[data-theme="light"] #overview #frames7 figure:not(.feed)::after { border-color: #1c335330; }
+:root[data-theme="light"] #overview #frames7 figure.feed::after,
+:root[data-theme="light"] #overview #toolbar7 strong small::before { border-color: #df6321; }
+:root[data-theme="light"] #overview #frames7 .feed figcaption { color: #692d0e; background: #ffead6; }

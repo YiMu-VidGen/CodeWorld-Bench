@@ -1,0 +1,120 @@
+1
+00:00:00,450 --> 00:00:04,000
+CodeWorld-Bench
+
+2
+00:00:04,650 --> 00:00:08,850
+If the film looks right, did the code work?
+
+3
+00:00:09,100 --> 00:00:11,650
+Show a check mark on the left sign.
+
+4
+00:00:11,780 --> 00:00:14,910
+The film shows the check mark we asked for.
+
+5
+00:00:16,860 --> 00:00:20,460
+The program and guide left it blank.
+
+6
+00:00:22,650 --> 00:00:26,800
+Freeze the player and ball as the camera moves.
+
+7
+00:00:27,240 --> 00:00:30,870
+The player and ball stay frozen.
+
+8
+00:00:31,860 --> 00:00:35,200
+The guide keeps both still.
+
+9
+00:00:35,550 --> 00:00:38,800
+The film breaks the freeze.
+
+10
+00:00:39,300 --> 00:00:42,630
+Gallery of Unreal Engine references
+
+11
+00:00:43,850 --> 00:00:47,650
+Forty-eight scenes give us forty-nine settings.
+
+12
+00:00:48,340 --> 00:00:51,350
+A coding agent builds an executable scene.
+
+13
+00:00:51,530 --> 00:00:53,920
+Its replay guides the video model.
+
+14
+00:00:54,170 --> 00:00:55,460
+The two score ranges overlap.
+
+15
+00:00:55,550 --> 00:01:02,800
+Ten generators, each given author white guides.
+
+16
+00:01:03,160 --> 00:01:05,590
+Direct generation
+
+17
+00:01:05,650 --> 00:01:07,680
+Now add a white guide.
+
+18
+00:01:07,950 --> 00:01:10,140
+Or render it with textures.
+
+19
+00:01:11,000 --> 00:01:14,680
+For task scoring, the guide stays hidden.
+
+20
+00:01:15,500 --> 00:01:20,140
+What if the guide is wrong?
+
+21
+00:01:21,030 --> 00:01:24,160
+Change the pastry. Then remove the coffee.
+
+22
+00:01:24,660 --> 00:01:27,980
+We made the coffee disappear early.
+
+23
+00:01:30,850 --> 00:01:35,440
+With the edited guide, Kling removes it too soon.
+
+24
+00:01:36,120 --> 00:01:39,190
+We edited ten guides, one change each.
+
+25
+00:01:39,340 --> 00:01:42,120
+Four models tried both versions.
+
+26
+00:01:42,200 --> 00:01:45,420
+No control film showed the specified error.
+
+27
+00:01:45,620 --> 00:01:47,760
+With the edited guides?
+
+28
+00:01:48,040 --> 00:01:50,650
+The automated reader found the error in 31 of 40 films.
+
+29
+00:01:50,780 --> 00:01:53,780
+A film can faithfully reproduce a mistake.
+
+30
+00:01:56,180 --> 00:01:59,680
+Trace each requirement from code to film.
+

@@ -1,0 +1,104 @@
+﻿paper_table,comparison,system_or_input,measure,value,unit,sample
+4,Construction,GPT-6.3 Astra,W,95.48,points,49 settings after retries
+4,Construction,GPT-6.3 Astra,P,91.32,points,49 settings after retries
+4,Construction,GPT-6.3 Astra,Look,51.17,points,49 settings after retries
+4,Construction,GPT-6.3 Astra,Construction,85.37,points,49 settings after retries
+4,Construction,GPT-6.2 Astra,W,95.43,points,49 settings after retries
+4,Construction,GPT-6.2 Astra,P,90.59,points,49 settings after retries
+4,Construction,GPT-6.2 Astra,Look,48.07,points,49 settings after retries
+4,Construction,GPT-6.2 Astra,Construction,84.51,points,49 settings after retries
+4,Construction,GPT-6.2 Sol,W,90.88,points,49 settings after retries
+4,Construction,GPT-6.2 Sol,P,88.33,points,49 settings after retries
+4,Construction,GPT-6.2 Sol,Look,48.83,points,49 settings after retries
+4,Construction,GPT-6.2 Sol,Construction,81.70,points,49 settings after retries
+4,Construction,GPT-6.1 Sol,W,90.03,points,49 settings after retries
+4,Construction,GPT-6.1 Sol,P,85.08,points,49 settings after retries
+4,Construction,GPT-6.1 Sol,Look,47.69,points,49 settings after retries
+4,Construction,GPT-6.1 Sol,Construction,80.08,points,49 settings after retries
+4,Construction,Opus 5.5,W,88.15,points,49 settings after retries
+4,Construction,Opus 5.5,P,85.31,points,49 settings after retries
+4,Construction,Opus 5.5,Look,48.30,points,49 settings after retries
+4,Construction,Opus 5.5,Construction,79.33,points,49 settings after retries
+4,Construction,DeepSeek 1214,W,85.95,points,49 settings after retries
+4,Construction,DeepSeek 1214,P,83.14,points,49 settings after retries
+4,Construction,DeepSeek 1214,Look,51.25,points,49 settings after retries
+4,Construction,DeepSeek 1214,Construction,78.17,points,49 settings after retries
+4,Construction,Qwen4-Max,W,82.45,points,49 settings after retries
+4,Construction,Qwen4-Max,P,78.65,points,49 settings after retries
+4,Construction,Qwen4-Max,Look,43.92,points,49 settings after retries
+4,Construction,Qwen4-Max,Construction,73.60,points,49 settings after retries
+4,Construction,MiniMax-M4,W,81.58,points,49 settings after retries
+4,Construction,MiniMax-M4,P,79.31,points,49 settings after retries
+4,Construction,MiniMax-M4,Look,43.99,points,49 settings after retries
+4,Construction,MiniMax-M4,Construction,73.38,points,49 settings after retries
+4,Construction,HY4,W,80.43,points,49 settings after retries
+4,Construction,HY4,P,77.91,points,49 settings after retries
+4,Construction,HY4,Look,45.88,points,49 settings after retries
+4,Construction,HY4,Construction,72.76,points,49 settings after retries
+4,Construction,DeepSeek 1017,W,72.86,points,49 settings after retries
+4,Construction,DeepSeek 1017,P,71.33,points,49 settings after retries
+4,Construction,DeepSeek 1017,Look,42.10,points,49 settings after retries
+4,Construction,DeepSeek 1017,Construction,66.25,points,49 settings after retries
+4,Construction,Kimi K3.1 Pro,W,70.75,points,49 settings after retries
+4,Construction,Kimi K3.1 Pro,P,67.35,points,49 settings after retries
+4,Construction,Kimi K3.1 Pro,Look,44.44,points,49 settings after retries
+4,Construction,Kimi K3.1 Pro,Construction,64.47,points,49 settings after retries
+4,Construction,GLM-5.4,W,70.38,points,49 settings after retries
+4,Construction,GLM-5.4,P,68.13,points,49 settings after retries
+4,Construction,GLM-5.4,Look,32.28,points,49 settings after retries
+4,Construction,GLM-5.4,Construction,62.08,points,49 settings after retries
+5,Author white,SolarRenderer,Task,92.25,points,49 settings
+5,Author white,SolarRenderer,F,87.15,points,49 settings
+5,Author white,SolarRenderer,Q,71.98,points,49 settings
+5,Author white,SolarRenderer,Overall,89.20,points,49 settings
+5,Author white,Kling v4,Task,91.27,points,49 settings
+5,Author white,Kling v4,F,85.82,points,49 settings
+5,Author white,Kling v4,Q,71.73,points,49 settings
+5,Author white,Kling v4,Overall,88.23,points,49 settings
+5,Author white,Seedance 2.5,Task,90.01,points,49 settings
+5,Author white,Seedance 2.5,F,82.94,points,49 settings
+5,Author white,Seedance 2.5,Q,68.24,points,49 settings
+5,Author white,Seedance 2.5,Overall,86.42,points,49 settings
+5,Author white,Wan 3.0,Task,88.60,points,49 settings
+5,Author white,Wan 3.0,F,80.33,points,49 settings
+5,Author white,Wan 3.0,Q,71.97,points,49 settings
+5,Author white,Wan 3.0,Overall,85.28,points,49 settings
+5,Author white,Invoker-Render,Task,82.29,points,49 settings
+5,Author white,Invoker-Render,F,82.40,points,49 settings
+5,Author white,Invoker-Render,Q,71.39,points,49 settings
+5,Author white,Invoker-Render,Overall,81.22,points,49 settings
+5,Author white,Cosmos 3 Super,Task,79.68,points,49 settings
+5,Author white,Cosmos 3 Super,F,83.88,points,49 settings
+5,Author white,Cosmos 3 Super,Q,71.89,points,49 settings
+5,Author white,Cosmos 3 Super,Overall,79.74,points,49 settings
+5,Author white,LynnReal-Omni,Task,77.09,points,49 settings
+5,Author white,LynnReal-Omni,F,60.97,points,49 settings
+5,Author white,LynnReal-Omni,Q,74.34,points,49 settings
+5,Author white,LynnReal-Omni,Overall,73.59,points,49 settings
+5,Author white,MiniMax H3,Task,74.86,points,49 settings
+5,Author white,MiniMax H3,F,51.89,points,49 settings
+5,Author white,MiniMax H3,Q,70.79,points,49 settings
+5,Author white,MiniMax H3,Overall,69.86,points,49 settings
+5,Author white,Matrix-Game 4.0,Task,59.13,points,49 settings
+5,Author white,Matrix-Game 4.0,F,57.82,points,49 settings
+5,Author white,Matrix-Game 4.0,Q,68.89,points,49 settings
+5,Author white,Matrix-Game 4.0,Overall,59.85,points,49 settings
+5,Author white,StreamRender-H3,Task,58.32,points,49 settings
+5,Author white,StreamRender-H3,F,54.78,points,49 settings
+5,Author white,StreamRender-H3,Q,70.10,points,49 settings
+5,Author white,StreamRender-H3,Overall,58.79,points,49 settings
+8,All six,Direct,Task,46.62,points,49 settings / 6 generators
+8,All six,Agent white,Task,71.79,points,49 settings / 6 generators
+8,All six,Agent texture,Task,72.24,points,49 settings / 6 generators
+8,All six,Agent white,Gain over direct,25.17,points,49 settings / 6 generators
+8,All six,Agent texture,Gain over direct,25.62,points,49 settings / 6 generators
+12,Original,Kling v4,Specified error,0,videos,10 edits
+12,Original,Seedance 2.5,Specified error,0,videos,10 edits
+12,Original,Wan 3.0,Specified error,0,videos,10 edits
+12,Original,MiniMax H3,Specified error,0,videos,10 edits
+12,Original,All,Specified error,0,videos,40 videos
+12,Edited,Kling v4,Specified error,9,videos,10 edits
+12,Edited,Seedance 2.5,Specified error,7,videos,10 edits
+12,Edited,Wan 3.0,Specified error,7,videos,10 edits
+12,Edited,MiniMax H3,Specified error,8,videos,10 edits
+12,Edited,All,Specified error,31,videos,40 videos
