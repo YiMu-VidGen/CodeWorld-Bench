@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="#quick-start"><img src="docs/assets/start.png" alt="Quick start" width="136"></a>
-  <a href="https://huggingface.co/datasets/Yqy6/CodeWorld-Bench"><img src="docs/assets/dataset.png" alt="Dataset" width="122"></a>
+  <a href="#dataset-access"><img src="docs/assets/dataset.png" alt="Dataset" width="122"></a>
   <a href="#results"><img src="docs/assets/results.png" alt="Results" width="136"></a>
   <a href="docs/protocol.md"><img src="docs/assets/docs.png" alt="Protocol" width="122"></a>
 </p>
@@ -18,35 +18,45 @@
 
 ## Examples
 
-Each four-second clip pairs a **GPT-6.2 Astra** 3D scene rendered without textures (top) with the **Seedance 2.5** video it guided (bottom). Open a pair to inspect the full example.
+Each four-second clip pairs a **GPT-6.2 Astra** 3D scene rendered without textures (top) with the **Seedance 2.5** video it guided (bottom). Expand the task list for the full durations.
 
 <p align="center">
-  <a href="https://huggingface.co/datasets/Yqy6/CodeWorld-Bench/tree/main/examples/SP-FB-01"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/soccer-still.webp"><img src="docs/assets/soccer.webp" width="228" alt="SP-FB-01 — Soccer attack, 1.25–5.25 s. Follow the two passes and the shot."></picture></a>
-  <a href="https://huggingface.co/datasets/Yqy6/CodeWorld-Bench/tree/main/examples/CAM-004"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/restaurant-still.webp"><img src="docs/assets/restaurant.webp" width="228" alt="CAM-004 — Restaurant, 0.75–4.75 s. Count the chair seats that pass overhead."></picture></a>
-  <a href="https://huggingface.co/datasets/Yqy6/CodeWorld-Bench/tree/main/examples/UE50-046-A"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/entry-still.webp"><img src="docs/assets/entry.webp" width="228" alt="UE50-046-A — Card access, 3.50–7.50 s. Check when the reader turns green and the door opens."></picture></a>
+  <a href="docs/assets/soccer.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/soccer-still.webp"><img src="docs/assets/soccer.webp" width="228" alt="SP-FB-01 — Soccer attack, 1.25–5.25 s. Follow the two passes and the shot."></picture></a>
+  <a href="docs/assets/restaurant.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/restaurant-still.webp"><img src="docs/assets/restaurant.webp" width="228" alt="CAM-004 — Restaurant, 0.75–4.75 s. Count the chair seats that pass overhead."></picture></a>
+  <a href="docs/assets/entry.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/entry-still.webp"><img src="docs/assets/entry.webp" width="228" alt="UE50-046-A — Card access, 3.50–7.50 s. Check when the reader turns green and the door opens."></picture></a>
 </p>
 
 <details>
-<summary>View the three tasks and replay files</summary>
+<summary>View the three tasks and replay requirements</summary>
 
 | Setting | Task duration | What to watch |
 | --- | ---: | --- |
-| [SP-FB-01](https://huggingface.co/datasets/Yqy6/CodeWorld-Bench/tree/main/examples/SP-FB-01) | 6 s | Track the ball through two passes and a shot. |
-| [CAM-004](https://huggingface.co/datasets/Yqy6/CodeWorld-Bench/tree/main/examples/CAM-004) | 14.75 s | Count the four chairs overhead. The full task also asks for a reverse view. |
-| [UE50-046-A](https://huggingface.co/datasets/Yqy6/CodeWorld-Bench/tree/main/examples/UE50-046-A) | 12 s | Compare two card presentations with the green light and door motion. |
+| [SP-FB-01](docs/assets/soccer.webp) | 6 s | Track the ball through two passes and a shot. |
+| [CAM-004](docs/assets/restaurant.webp) | 14.75 s | Count the four chairs overhead. The full task also asks for a reverse view. |
+| [UE50-046-A](docs/assets/entry.webp) | 12 s | Compare two card presentations with the green light and door motion. |
 
-Each example includes an executable Three.js scene, the original untextured render, a textured render, the exact prompt, a video and saved automated assessments. The previews use every third frame from the original 24 fps files and play at the original speed. Use the original files for scoring.
+Each example in the private evaluation dataset includes an executable Three.js scene, the original untextured render, a textured render, the exact prompt, a video and saved automated assessments. The previews use every third frame from the original 24 fps files and play at the original speed. Use the original files for scoring.
 
 </details>
 
 ## Quick start
 
-Use **Python 3.11+**, **FFmpeg** and **ffprobe**. Run these commands from the repository root. Both repositories are private. Sign in with an authorized Hugging Face account, or skip `hf auth login` if you already set `HF_TOKEN`.
+Use **Python 3.11+**, **FFmpeg** and **ffprobe**. To download just the evaluation code and run the offline tests, clone the `main` branch. These tests require no dataset or API key.
 
 ```sh
+git clone --single-branch --branch main --depth 1 https://github.com/YiMu-VidGen/CodeWorld-Bench.git
+cd CodeWorld-Bench
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+
+### Dataset access
+
+The evaluation inputs and three complete replay examples are in a **private Hugging Face dataset**. If your account has dataset access, run the commands below. Skip `hf auth login` if you already set `HF_TOKEN`.
+
+```sh
 hf auth login
 python -m cwbench download data --examples
 python -m cwbench verify data --examples
@@ -56,7 +66,7 @@ python -m cwbench example data example-run
 
 The offline replay decodes the media, prepares blind evidence and checks the original scores against saved decisions and quality measurements. Inspect `example-run/summary.json` and each setting’s `replayed.json`. Use a fresh output directory for every replay.
 
-For evaluation inputs alone, omit `--examples` from both data commands and skip the last command. The CLI pins the [dataset](https://huggingface.co/datasets/Yqy6/CodeWorld-Bench) to a verified revision. [Browse all 49 settings](https://huggingface.co/datasets/Yqy6/CodeWorld-Bench/blob/main/evaluation/inventory.json) or run `python -m unittest discover -s tests -v` to test the tools.
+For evaluation inputs alone, omit `--examples` from both data commands and skip the last command. The CLI pins the dataset to a verified revision. The downloaded `data/evaluation/inventory.json` lists all 49 settings.
 
 ## Results
 
@@ -92,16 +102,16 @@ Across the **six generators** that support Direct, an untextured agent guide rai
 
 <img src="docs/assets/mark.png" width="22" height="22" align="absmiddle" alt=""> **CodeWorld-Bench** · Technical report · Huawei Research and CUHK MMLab
 
-[Evaluation protocol](docs/protocol.md) · [Citation](CITATION.cff) · [Dataset card](https://huggingface.co/datasets/Yqy6/CodeWorld-Bench)
+[Evaluation protocol](docs/protocol.md) · [Citation](CITATION.cff) · [Dataset access](#dataset-access)
 
 Give each model only its exported request. Isolate submitted code from credentials. Keep blind keys, assessment definitions and examples outside the generation environment. The optional online reader sends evidence to a paid service only when you explicitly run `judge`.
 
-This private kit contains the evaluation tools, inputs and three worked examples. Source recordings, reference programs, hidden interventions, third-party checkpoints and the full experiment archive remain outside the release.
+The code and protocol are public. See the [license](LICENSE) for the terms of use. Source recordings, reference programs, hidden interventions, third-party checkpoints and the full experiment archive remain outside the release.
 
 ---
 
 <p align="center">
   <a href="https://github.com/YiMu-VidGen" title="YiMu Video Generation Series"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/yimu_wordmark_dark.svg"><img src="docs/assets/yimu_wordmark.svg" width="76" align="absmiddle" alt="YiMu"></picture></a>
-  &ensp; <a href="https://huggingface.co/datasets/Yqy6/CodeWorld-Bench">Dataset&nbsp;and&nbsp;access&nbsp;terms</a> &ensp;
+  &ensp; <a href="#dataset-access">Dataset&nbsp;access</a> &ensp;
   <a href="LICENSE">Code&nbsp;license</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="cwbench/runtime/runtime_tool/runtime/vendor/LICENSE.txt">Three.js&nbsp;license</a>
 </p>

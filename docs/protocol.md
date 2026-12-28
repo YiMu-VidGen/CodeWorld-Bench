@@ -1,6 +1,6 @@
 # CodeWorld-Bench evaluation protocol
 
-[Run the examples](../README.md#quick-start) · [Dataset](https://huggingface.co/datasets/Yqy6/CodeWorld-Bench) · [Citation](../CITATION.cff)
+[Run the examples](../README.md#quick-start) · [Dataset access](../README.md#dataset-access) · [Citation](../CITATION.cff)
 
 A program can execute an action outside the camera view. A generator can also preserve a visible mistake. The benchmark therefore checks execution, projection, task satisfaction and guide fidelity separately.
 
@@ -25,7 +25,7 @@ A pass earns 100, a failure 0 and an unresolved observation 50. For W, P and Tas
 
 ## Settings and events
 
-The [evaluation index](https://huggingface.co/datasets/Yqy6/CodeWorld-Bench/blob/main/evaluation/inventory.json) follows Appendix A, Tables 14–15. It also records the version and SHA-256 of the technical report. Run the following command for one example.
+The evaluation index (`data/evaluation/inventory.json`, [dataset access](../README.md#dataset-access)) follows Appendix A, Tables 14–15. It also records the version and SHA-256 of the technical report. Run the following command for one example.
 
 ```sh
 python -m cwbench inventory data --setting SP-FB-01
@@ -63,6 +63,6 @@ The Task gain was **25.17 points** (95% CI 21.46–28.80). The all-event pass ra
 
 ## Reproducibility
 
-The study evaluated 12 coding configurations on all 49 settings and ten generators on common untextured reference guides. The release supplies the inputs, fixed guides and scoring code. The original recordings, author programs, private interventions and historical result archive remain separate. The [standard replay](coding.md) samples at 24 Hz. Some contact decisions in Appendix C also used validated 480 Hz replay. Report unresolved evidence when the supplied trajectory cannot establish a contact.
+The study evaluated 12 coding configurations on all 49 settings and ten generators on common untextured reference guides. This repository contains the scoring code. The private dataset supplies the inputs and fixed guides. The original recordings, author programs, private interventions and historical result archive remain separate. The [standard replay](coding.md) samples at 24 Hz. Some contact decisions in Appendix C also used validated 480 Hz replay. Report unresolved evidence when the supplied trajectory cannot establish a contact.
 
 Use `white` for untextured, `texture` for textured and `direct` for a request without a guide. Retain actual prompts, provider transformations, system versions, budgets and retries. The [quality anchors](quality.md) remain fixed across comparisons. Raw measurements and automated judgments can change when readers or backends change.
