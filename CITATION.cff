@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the CodeWorld-Bench technical report when using the evaluation kit or dataset."
+message: "If you use CodeWorld-Bench, please cite our paper on arXiv."
 title: "CodeWorld-Bench"
 type: software
 url: "https://yimu-vidgen.github.io/CodeWorld-Bench/"
@@ -28,11 +28,16 @@ authors:
   - family-names: "Li"
     given-names: "Hongsheng"
 preferred-citation:
-  type: report
-  title: "CodeWorld-Bench"
+  type: generic
+  status: preprint
+  title: "CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis"
   year: 2026
-  institution:
-    name: "Huawei Research and CUHK MMLab"
+  url: "https://arxiv.org/abs/2612.45348"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.45348"
+      description: "arXiv preprint [cs.CL]"
+  notes: "arXiv:2612.45348 [cs.CL]"
   authors:
     - family-names: "Yang"
       given-names: "Yunqiao"

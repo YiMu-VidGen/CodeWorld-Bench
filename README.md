@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://yimu-vidgen.github.io/CodeWorld-Bench/"><b>Project website ↗</b></a>　·　<a href="https://yimu-vidgen.github.io/CodeWorld-Bench/?lang=zh">中文</a>　·　<a href="https://yimu-vidgen.github.io/CodeWorld-Bench/#film">Watch the film</a>　·　<a href="https://yimu-vidgen.github.io/CodeWorld-Bench/#gallery">Explore 732 films</a>
+  <a href="https://yimu-vidgen.github.io/CodeWorld-Bench/"><b>Project website ↗</b></a>　·　<a href="https://yimu-vidgen.github.io/CodeWorld-Bench/?lang=zh">中文</a>　·　<a href="https://arxiv.org/abs/2612.45348">arXiv ↗</a>　·　<a href="#citation">Cite</a>　·　<a href="https://yimu-vidgen.github.io/CodeWorld-Bench/#film">Watch the film</a>　·　<a href="https://yimu-vidgen.github.io/CodeWorld-Bench/#gallery">Explore 732 films</a>
 </p>
 
 <p align="center">
@@ -82,7 +82,7 @@ Across the **six generators** that support Direct, an untextured agent guide rai
 
 **Which generator leads depends on who plans the shot.** On 39 matched scenes, SolarRenderer led with untextured reference guides and with guides from two of nine agents. Kling v4 led with five agents and Seedance 2.5 with two.
 
-*Technical report, §§6.1 and 6.3, Tables 5, 7, 8, 10 and 38. The three examples above illustrate the workflow. The study figures use the full evaluation panels.*
+*[Paper](https://arxiv.org/abs/2612.45348), §§6.1 and 6.3, Tables 5, 7, 8, 10 and 38. The three examples above illustrate the workflow. The study figures use the full evaluation panels.*
 
 ## Evaluation
 
@@ -104,13 +104,31 @@ Across the **six generators** that support Direct, an untextured agent guide rai
 
 ## Report and access
 
-<img src="docs/assets/mark.png" width="22" height="22" align="absmiddle" alt=""> **CodeWorld-Bench** · Technical report · Huawei Research and CUHK MMLab
+<img src="docs/assets/mark.png" width="22" height="22" align="absmiddle" alt=""> **CodeWorld-Bench** · Huawei Research and CUHK MMLab
 
-[Evaluation protocol](docs/protocol.md) · [Citation](CITATION.cff) · [Dataset access](#dataset-access)
+[Evaluation protocol](docs/protocol.md) · [Dataset access](#dataset-access) · [Citation](#citation)
 
 Give each model only its exported request. Isolate submitted code from credentials. Keep blind keys, assessment definitions and examples outside the generation environment. The optional online reader sends evidence to a paid service only when you explicitly run `judge`.
 
 The code and protocol are public. See the [license](LICENSE) for the terms of use. Source recordings, reference programs, hidden interventions, third-party checkpoints and the full experiment archive remain outside the release.
+
+## Citation
+
+**[CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis](https://arxiv.org/abs/2612.45348)**
+
+[arXiv:2612.45348](https://arxiv.org/abs/2612.45348) · [Download BibTeX](https://yimu-vidgen.github.io/CodeWorld-Bench/citation.bib) · [Citation metadata](CITATION.cff)
+
+```bibtex
+@misc{yang2026codeworldbenchevaluatingcodetovideopipelines,
+  title={CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis},
+  author={Yunqiao Yang and Yuhao Liu and Jiale Yuan and Rongjin Guo and Dong Liang and Yanghao Wang and Ka Chun Leung and Yiling Kuang and Hongrui Wang and Rui Liu and Hongsheng Li},
+  year={2026},
+  eprint={2612.45348},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  url={https://arxiv.org/abs/2612.45348},
+}
+```
 
 ---
 
