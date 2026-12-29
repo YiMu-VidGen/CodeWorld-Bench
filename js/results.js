@@ -72,6 +72,7 @@
     host.innerHTML = `<div class="study-links"><span>YIMU　 /　 CODEWORLD-BENCH</span>
       <a href="https://arxiv.org/abs/2612.45348" target="_blank" rel="noopener">arXiv ↗</a>
       <a href="https://github.com/YiMu-VidGen/CodeWorld-Bench" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://huggingface.co/datasets/YiMu-VidGen/CodeWorld-Bench" target="_blank" rel="noopener">${t('Dataset','数据集')} ↗</a>
       <a href="#gallery">${t('Gallery','图库')} ↘</a>
       <a href="#findings">${t('Findings','主要发现')} ↘</a>
       <a href="#citation">${t('Cite','引用')} ↘</a></div>
