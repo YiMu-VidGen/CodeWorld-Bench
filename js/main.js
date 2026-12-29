@@ -46,7 +46,6 @@
     });
     $("#dotField").setAttribute("aria-label", next === "zh" ? "77 部影片终态达标，31 部有过程错误" : "77 films with the selected end state, including 31 process errors");
     $("#langSwitch").setAttribute("aria-label", next === "zh" ? "Switch to English" : "切换到中文");
-    document.title = next === "zh" ? "CodeWorld-Bench｜代码到视频的端到端评测" : "CodeWorld-Bench · Evaluating Code-to-Video Generation";
     updateThemeLabel();
     if (rerender) renderDynamic();
     if (pin) requestAnimationFrame(() => {
@@ -1494,20 +1493,27 @@
   /* ---------------- copy citation ---------------- */
   function initCopy() {
     const btn = $("#copyCite");
+    const entry = $("#bibtex");
+    let timer;
     btn.addEventListener("click", async () => {
-      const text = $("#bibtex").innerText;
+      clearTimeout(timer);
+      btn.classList.remove("is-copied");
       try {
-        await navigator.clipboard.writeText(text);
+        await navigator.clipboard.writeText(entry.textContent);
       } catch {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
+        // Leave the entry selected for manual copying if clipboard access is blocked.
+        const range = document.createRange();
+        range.selectNodeContents(entry);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        try {
+          if (!document.execCommand("copy")) return;
+        } catch { return; }
+        selection.removeAllRanges();
       }
       btn.classList.add("is-copied");
-      setTimeout(() => btn.classList.remove("is-copied"), 1800);
+      timer = setTimeout(() => btn.classList.remove("is-copied"), 1800);
     });
   }
 

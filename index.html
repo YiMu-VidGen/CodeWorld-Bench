@@ -3,12 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CodeWorld-Bench · Evaluating Code-to-Video Generation</title>
+<title>CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis</title>
 <meta name="description" content="Explore 12 coding agent configurations and 10 video generators across six task families. Compare direct generation with guides rendered from executable programs.">
 <link rel="canonical" href="https://yimu-vidgen.github.io/CodeWorld-Bench/">
+<meta name="citation_title" content="CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis">
+<meta name="citation_author" content="Yunqiao Yang">
+<meta name="citation_author" content="Yuhao Liu">
+<meta name="citation_author" content="Jiale Yuan">
+<meta name="citation_author" content="Rongjin Guo">
+<meta name="citation_author" content="Dong Liang">
+<meta name="citation_author" content="Yanghao Wang">
+<meta name="citation_author" content="Ka Chun Leung">
+<meta name="citation_author" content="Yiling Kuang">
+<meta name="citation_author" content="Hongrui Wang">
+<meta name="citation_author" content="Rui Liu">
+<meta name="citation_author" content="Hongsheng Li">
+<meta name="citation_publication_date" content="2026/12/28">
+<meta name="citation_arxiv_id" content="2612.45348">
+<meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2612.45348">
+<link rel="alternate" type="application/x-bibtex" href="citation.bib" title="CodeWorld-Bench BibTeX">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YiMu">
-<meta property="og:title" content="CodeWorld-Bench · Evaluating Code-to-Video Generation">
+<meta property="og:title" content="CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis">
 <meta property="og:description" content="Follow a scene from a written request to its rendered guide and final video. Explore 732 films and compare 10 video generators.">
 <meta property="og:url" content="https://yimu-vidgen.github.io/CodeWorld-Bench/">
 <meta property="og:image" content="https://yimu-vidgen.github.io/CodeWorld-Bench/assets/img/project-preview.jpg">
@@ -115,8 +131,9 @@
   <p lang="zh">从程序到成片，<em>动作</em>做对了吗？</p>
   <div class="cover-actions">
    <button id="discover" class="noir"><svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor"><path d="M1 1L13 8 1 15Z"/></svg><span lang="en">Explore a scene</span><span lang="zh">探索交互场景</span></button>
+   <a class="cover-paper" href="https://arxiv.org/abs/2612.45348" target="_blank" rel="noopener">arXiv ↗</a>
    <a class="cover-code" href="https://github.com/YiMu-VidGen/CodeWorld-Bench" target="_blank" rel="noopener">GitHub ↗</a>
-   <a href="#film" id="watchFilm"><span lang="en">Watch film · 2 min</span><span lang="zh">观看短片 · 2 分钟</span> <i>↘</i></a>
+   <a href="#film" id="watchFilm"><span lang="en">Watch film<span class="film-length"> · 2 min</span></span><span lang="zh">观看短片<span class="film-length"> · 2 分钟</span></span> <i>↘</i></a>
   </div>
  </div>
  <div id="sequence7"></div>
@@ -576,26 +593,24 @@
     <p class="footer-line" data-i18n="foot.line">Evaluating the full pipeline from scene programs to generated videos.</p>
   </div>
   <div class="footer-grid">
-    <div class="cite">
-      <p class="micro-label" data-i18n="foot.cite">Cite CodeWorld-Bench</p>
-      <pre id="bibtex">@techreport{yang2026codeworldbench,
-  title       = {{CodeWorld-Bench}},
-  author      = {Yang, Yunqiao and
-                Liu, Yuhao and
-                Yuan, Jiale and
-                Guo, Rongjin and
-                Liang, Dong and
-                Wang, Yanghao and
-                Leung, Ka Chun and
-                Kuang, Yiling and
-                Wang, Hongrui and
-                Liu, Rui and
-                Li, Hongsheng},
-  institution = {Huawei Research and CUHK MMLab},
-  year        = {2026},
-  url         = {https://yimu-vidgen.github.io/CodeWorld-Bench/}
+    <div class="cite" id="citation">
+      <div class="cite-heading">
+        <p class="micro-label" data-i18n="foot.cite">Cite CodeWorld-Bench</p>
+        <a href="https://arxiv.org/abs/2612.45348" target="_blank" rel="noopener">arXiv:2612.45348 ↗</a>
+      </div>
+      <pre id="bibtex" tabindex="0" aria-label="BibTeX">@misc{yang2026codeworldbenchevaluatingcodetovideopipelines,
+  title={CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis},
+  author={Yunqiao Yang and Yuhao Liu and Jiale Yuan and Rongjin Guo and Dong Liang and Yanghao Wang and Ka Chun Leung and Yiling Kuang and Hongrui Wang and Rui Liu and Hongsheng Li},
+  year={2026},
+  eprint={2612.45348},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  url={https://arxiv.org/abs/2612.45348},
 }</pre>
-      <button class="copy-btn" id="copyCite" type="button"><span data-i18n="foot.copy">Copy BibTeX</span><span class="copy-state" data-i18n="foot.copied">Copied</span></button>
+      <div class="cite-actions">
+        <button class="copy-btn" id="copyCite" type="button" aria-live="polite"><span data-i18n="foot.copy">Copy BibTeX</span><span class="copy-state" data-i18n="foot.copied">Copied</span></button>
+        <a href="citation.bib" download="CodeWorld-Bench.bib"><span data-i18n="foot.download">Download .bib</span> ↓</a>
+      </div>
     </div>
     <div class="foot-links">
       <p class="micro-label" data-i18n="foot.explore">Explore</p>

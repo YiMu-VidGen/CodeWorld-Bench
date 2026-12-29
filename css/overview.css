@@ -94,3 +94,23 @@ html[data-theme=light] #allPairs th:first-child{background:#f6f8fc}
 /* The daylight slider and the no-WebGL cover can be light while the rest of the page is dark. */
 body:has(#overview:is(.still,.daylight)) #nav:not(.is-scrolled) .yimu-home .yi-on-dark{display:none}
 body:has(#overview:is(.still,.daylight)) #nav:not(.is-scrolled) .yimu-home .yi-on-light{display:block}
+
+/* Paper and citation links */
+#citation { scroll-margin-top: 98px; }
+#citation .cite-heading,
+#citation .cite-actions { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+#citation .cite-heading { justify-content: space-between; margin-bottom: 14px; }
+#citation .micro-label { margin: 0; }
+#citation a { color: var(--ink-soft); font: 500 13px/1.5 var(--sans); }
+#citation a:hover, #citation a:focus-visible { color: var(--burn); text-decoration: underline; text-underline-offset: 4px; }
+#citation #bibtex { white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+#citation .copy-btn { min-height: 40px; }
+#citation .copy-btn.is-copied > :first-child { display: none; }
+#citation .copy-btn.is-copied .copy-state { color: var(--ink); }
+@media (max-width: 1180px) {
+  #overview #watchFilm .film-length { display: none; }
+}
+@media (max-width: 850px) {
+  #studySummary .study-links span { flex-basis: 100%; }
+  #studySummary .study-links { column-gap: clamp(12px, 3.4vw, 22px); }
+}

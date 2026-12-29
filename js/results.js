@@ -70,10 +70,11 @@
     const bars = (rows, accent) => rows.map(([name,value],i) =>
       `<div class="score-line ${i===accent?'lead':''}"><span>${name}</span><i style="--score:${value}%"></i><b>${value}</b></div>`).join('');
     host.innerHTML = `<div class="study-links"><span>YIMU　 /　 CODEWORLD-BENCH</span>
+      <a href="https://arxiv.org/abs/2612.45348" target="_blank" rel="noopener">arXiv ↗</a>
       <a href="https://github.com/YiMu-VidGen/CodeWorld-Bench" target="_blank" rel="noopener">GitHub ↗</a>
       <a href="#gallery">${t('Gallery','图库')} ↘</a>
       <a href="#findings">${t('Findings','主要发现')} ↘</a>
-      <a href="#footer">${t('Cite','引用')} ↘</a></div>
+      <a href="#citation">${t('Cite','引用')} ↘</a></div>
       <h2>${t('From a written request to a finished shot','从任务描述到成片')}</h2>
       <p>${t('A coding agent plans the action and camera movement in a scene program. A video generator follows the rendered animation. We evaluate 12 coding agent configurations and 10 video generators across six task families, checking what happens in the program, what the camera shows and what survives in the video.',
       '编程智能体根据任务描述和首帧编写程序，安排动作和运镜。视频生成器以程序渲染的动画为引导，生成最终视频。我们在六类任务中评测了 12 种编程智能体配置和 10 个视频生成器，分别检查程序执行、镜头可见性和成片表现。')}</p>

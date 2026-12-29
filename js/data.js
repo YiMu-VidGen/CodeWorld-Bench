@@ -457,6 +457,7 @@ CW.I18N = {
     "foot.line": "从场景程序到生成视频，评测整条流程。",
     "foot.cite": "引用 CodeWorld-Bench",
     "foot.copy": "复制 BibTeX",
+    "foot.download": "下载 .bib",
     "foot.copied": "已复制",
     "foot.explore": "浏览",
     "foot.provenance": "素材来源",
