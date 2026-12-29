@@ -6,7 +6,7 @@ import shutil
 from pathlib import Path
 
 EXAMPLES = ("SP-FB-01", "CAM-004", "UE50-046-A")
-REPO = "Yqy6/CodeWorld-Bench"
+REPO = "YiMu-VidGen/CodeWorld-Bench"
 
 
 def require(condition, message):
@@ -34,7 +34,7 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-DATA_REVISION = "7b724a38d488241493efd7881c9a31a429b54fb4"
+DATA_REVISION = "f25eaf6d9cb08114643fd12ee3c4357b5175961f"
 
 
 INVENTORY = "evaluation/inventory.json"

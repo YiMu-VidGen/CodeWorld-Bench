@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="#quick-start"><img src="docs/assets/start.png" alt="Quick start" width="136"></a>
-  <a href="#dataset-access"><img src="docs/assets/dataset.png" alt="Dataset" width="122"></a>
+  <a href="https://huggingface.co/datasets/YiMu-VidGen/CodeWorld-Bench"><img src="docs/assets/dataset.png" alt="Dataset" width="122"></a>
   <a href="#results"><img src="docs/assets/results.png" alt="Results" width="136"></a>
   <a href="docs/protocol.md"><img src="docs/assets/docs.png" alt="Protocol" width="122"></a>
 </p>
@@ -39,7 +39,7 @@ Each four-second clip pairs a **GPT-6.2 Astra** 3D scene rendered without textur
 | [CAM-004](https://yimu-vidgen.github.io/CodeWorld-Bench/?example=CAM-004#gallery) | 14.75 s | Count the four chairs overhead. The full task also asks for a reverse view. |
 | [UE50-046-A](https://yimu-vidgen.github.io/CodeWorld-Bench/?example=UE50-046-A#gallery) | 12 s | Compare two card presentations with the green light and door motion. |
 
-Each example in the private evaluation dataset includes an executable Three.js scene, the original untextured render, a textured render, the exact prompt, a video and saved automated assessments. The previews use every third frame from the original 24 fps files and play at the original speed. Use the original files for scoring.
+Each [example on Hugging Face](https://huggingface.co/datasets/YiMu-VidGen/CodeWorld-Bench/tree/main/examples) includes an executable Three.js scene, the original untextured render, a textured render, the exact prompt, a video and saved automated assessments. The previews use every third frame from the original 24 fps files and play at the original speed. Use the original files for scoring.
 
 </details>
 
@@ -58,10 +58,9 @@ python -m unittest discover -s tests -v
 
 ### Dataset access
 
-The evaluation inputs and three complete replay examples are in a **private Hugging Face dataset**. The [public gallery](https://yimu-vidgen.github.io/CodeWorld-Bench/#gallery) needs no login. If your account has dataset access, run the commands below. Skip `hf auth login` if you already set `HF_TOKEN`.
+Get the [CodeWorld-Bench dataset on Hugging Face](https://huggingface.co/datasets/YiMu-VidGen/CodeWorld-Bench) without a login or API key. The evaluation inputs for 49 settings take about **376 MB**. Add `--examples` for the three complete replays (another **63 MB**).
 
 ```sh
-hf auth login
 python -m cwbench download data --examples
 python -m cwbench verify data --examples
 python -m cwbench inventory data --setting SP-FB-01
@@ -70,7 +69,7 @@ python -m cwbench example data example-run
 
 The offline replay decodes the media, prepares blind evidence and checks the original scores against saved decisions and quality measurements. Inspect `example-run/summary.json` and each setting’s `replayed.json`. Use a fresh output directory for every replay.
 
-For evaluation inputs alone, omit `--examples` from both data commands and skip the last command. The CLI pins the dataset to a verified revision. The downloaded `data/evaluation/inventory.json` lists all 49 settings.
+For evaluation inputs alone, omit `--examples` from both data commands and skip the last command. The CLI pins the dataset to a verified revision. Browse the [task index](https://huggingface.co/datasets/YiMu-VidGen/CodeWorld-Bench/blob/main/evaluation/inventory.json) or open `data/evaluation/inventory.json` locally.
 
 ## Results
 
