@@ -27,11 +27,11 @@
 <meta property="og:title" content="CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis">
 <meta property="og:description" content="Follow a scene from a written request to its rendered guide and final video. Explore 732 films and compare 10 video generators.">
 <meta property="og:url" content="https://yimu-vidgen.github.io/CodeWorld-Bench/">
-<meta property="og:image" content="https://yimu-vidgen.github.io/CodeWorld-Bench/assets/img/project-preview.jpg">
+<meta property="og:image" content="https://yimu-vidgen.github.io/CodeWorld-Bench/assets/img/project-preview.jpg?rev=0ec337bffc63">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="YiMu CodeWorld-Bench with an interactive guide and film comparison and six featured scenes">
+<meta property="og:image:alt" content="YiMu CodeWorld-Bench comparing a camera move under four chairs with the generated film">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7fbff" id="themeColor">
 <script>
@@ -72,7 +72,7 @@
 <link rel="stylesheet" href="css/light-research.css">
 <link rel="stylesheet" href="css/events.css">
 <link rel="stylesheet" href="css/overview.css?rev=ff95edef6ab3">
-<link rel="stylesheet" href="css/paper.css?rev=b4fe8e3142f0">
+<link rel="stylesheet" href="css/paper.css?rev=402cf0a64c41">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -132,7 +132,7 @@
       <span class="paper-title-lines cw-zh">从场景构建到视频合成<br><em>评测代码生成视频的全流程</em></span>
     </h1>
    </div>
-   <div class="paper-cinema" data-item="UE50-020" role="group" aria-label="Guide and film">
+   <div class="paper-cinema" data-item="CAM-004" role="group" aria-label="Guide and film">
     <svg class="paper-orbit" viewBox="0 0 640 540" aria-hidden="true">
      <defs>
       <linearGradient id="paperBeam" x1="0" y1="1" x2="1" y2=".4">
@@ -278,9 +278,9 @@
   </g>
 </svg>
      <div class="camera-screen">
-      <video id="cameraFilm" width="854" height="480" muted playsinline preload="none" poster="assets/review/UE50-020-Seedance-guided.jpg" aria-hidden="true"></video>
+      <video id="cameraFilm" width="854" height="480" muted playsinline preload="none" poster="assets/review/CAM-004-Seedance-guided.jpg" aria-hidden="true"></video>
       <div class="camera-wipe">
-       <video id="cameraGuide" width="854" height="480" muted playsinline preload="none" poster="assets/review/UE50-020-proxy.jpg" aria-hidden="true"></video>
+       <video id="cameraGuide" width="854" height="480" muted playsinline preload="none" poster="assets/review/CAM-004-proxy.jpg" aria-hidden="true"></video>
       </div>
       <span class="camera-name label-guide"><span class="cw-en">Guide</span><span class="cw-zh">引导</span></span>
       <span class="camera-name label-film"><span class="cw-en">Film</span><span class="cw-zh">成片</span></span>
@@ -292,7 +292,7 @@
        <svg class="series-icon"><use href="#series-play"/></svg>
        <svg class="series-icon"><use href="#series-pause"/></svg>
       </button>
-      <span class="camera-scene">UE50-020</span>
+      <span class="camera-scene"><span class="cw-en">Under four chairs</span><span class="cw-zh">穿过四把椅子</span></span>
       <div class="camera-track" aria-hidden="true"><i></i></div>
       <button id="cameraExpand" type="button" aria-haspopup="dialog" aria-controls="screening" aria-label="View comparison"><svg class="series-icon"><use href="#series-expand"/></svg></button>
      </div>
@@ -325,13 +325,13 @@
       <a href="#gallery"><span class="cw-en">All films</span><span class="cw-zh">全部成片</span> <span>732</span><svg viewBox="0 0 24 24" aria-hidden="true" class="series-icon"><use href="#series-next"/></svg></a>
     </div>
     <div class="paper-tiles">
-      <button type="button" data-paper-scene="UE50-020" class="paper-tile" aria-haspopup="dialog" aria-controls="screening">
-        <img src="assets/review/UE50-020-Seedance-guided.jpg" alt="" width="480" height="270" decoding="async">
-        <span class="paper-tile-text"><svg viewBox="0 0 24 24" aria-hidden="true" class="series-icon"><use href="#series-play"/></svg><span class="cw-en">Autumn parallax</span><span class="cw-zh">秋径视差</span></span>
-      </button>
       <button type="button" data-paper-scene="CAM-004" class="paper-tile" aria-haspopup="dialog" aria-controls="screening">
         <img src="assets/review/CAM-004-Seedance-guided.jpg" alt="" width="480" height="270" decoding="async">
         <span class="paper-tile-text"><svg viewBox="0 0 24 24" aria-hidden="true" class="series-icon"><use href="#series-play"/></svg><span class="cw-en">Under four chairs</span><span class="cw-zh">穿过四把椅子</span></span>
+      </button>
+      <button type="button" data-paper-scene="UE50-020" class="paper-tile" aria-haspopup="dialog" aria-controls="screening">
+        <img src="assets/review/UE50-020-Seedance-guided.jpg" alt="" width="480" height="270" decoding="async">
+        <span class="paper-tile-text"><svg viewBox="0 0 24 24" aria-hidden="true" class="series-icon"><use href="#series-play"/></svg><span class="cw-en">Autumn parallax</span><span class="cw-zh">秋径视差</span></span>
       </button>
       <button type="button" data-paper-scene="SP-FB-01" class="paper-tile" aria-haspopup="dialog" aria-controls="screening">
         <img src="assets/review/SP-FB-01-Seedance-guided.jpg" alt="" width="480" height="270" decoding="async">
@@ -525,7 +525,7 @@
 
     <div class="stage-body">
       <div class="stage-media">
-        <img class="stage-shot is-active" data-stage-media="0" src="assets/img/opening.png" loading="lazy" alt="SP-FB-01">
+        <img class="stage-shot is-active" data-stage-media="0" src="assets/img/opening.png" loading="lazy" alt="Three against two">
         <video class="stage-shot stage-video" data-stage-media="1" muted loop playsinline preload="none" data-preview="assets/img/kick-ue.jpg" data-src="assets/current/SP-FB-01-ue.mp4" aria-describedby="stageCap"></video>
         <video class="stage-shot stage-video" data-stage-media="2" muted loop playsinline preload="none" data-preview="assets/img/kick-gt-fine.jpg" data-src="assets/review/SP-FB-01-proxy.mp4" aria-describedby="stageCap"></video>
         <video class="stage-shot stage-video" data-stage-media="3" muted loop playsinline preload="none" data-preview="assets/img/kick-coding-fine.jpg" data-src="assets/review/SP-FB-01-gpt-6.2-sol-white.mp4" aria-describedby="stageCap"></video>
@@ -533,14 +533,14 @@
         <div class="stage-shot" data-stage-media="5" id="checks" inert></div>
         <button id="stagePlay" hidden></button>
         <span class="stage-badge" id="stageBadge" data-i18n="pipe.public">PUBLIC</span>
-        <span class="stage-cap" id="stageCap" data-i18n="pipe.cap0">SP-FB-01   /   Opening frame</span>
+        <span class="stage-cap" id="stageCap" data-i18n="pipe.cap0">Three against two   /   Opening frame</span>
       </div>
 
       <div class="stage-panels">
         <div class="stage-panel is-active" data-stage-panel="0">
           <h3 data-i18n="pipe.h0">When does the run start?</h3>
           <p data-i18n="pipe.p0">Three players in white attack two defenders. Watch the far-side player, C. The request calls for C to start running before B receives the ball. The agent sees this request and the opening frame. The scoring rules stay private.</p>
-          <ul class="chips"><li data-i18n="pipe.c0a">q · plain text</li><li>I₀ · PNG</li><li data-i18n="pipe.c0b">9 checks · R04</li></ul>
+          <ul class="chips"><li data-i18n="pipe.c0a">q · plain text</li><li>I₀ · PNG</li><li data-i18n="pipe.c0b">9 checks · Follow-up review</li></ul>
         </div>
         <div class="stage-panel" data-stage-panel="1">
           <h3 data-i18n="pipe.h1">Watch the reference play</h3>
@@ -564,8 +564,8 @@
         </div>
         <div class="stage-panel" data-stage-panel="5">
           <h3 data-i18n="pipe.h5">Did the run start in time?</h3>
-          <p data-i18n="pipe.p5">In R04, the direct film shows a goal but the early run is unclear. With the author guide, the run is clear but the goal is uncertain. Select a check to replay all three. Sol has no R04 verdicts.</p>
-          <ul class="chips"><li>W · P · V</li><li>E<sub>cond</sub> · E<sub>ref</sub></li><li data-i18n="pipe.c5">R04 · ✓ pass · × fail · ? unresolved</li></ul>
+          <p data-i18n="pipe.p5">In the follow-up review, the direct film shows a goal but the early run is unclear. With the author guide, the run is clear but the goal is uncertain. Select a check to replay all three. Sol has no verdicts in this review.</p>
+          <ul class="chips"><li>W · P · V</li><li>E<sub>cond</sub> · E<sub>ref</sub></li><li data-i18n="pipe.c5">Follow-up review · ✓ pass · × fail · ? unresolved</li></ul>
         </div>
         <button id="stageNext" class="jump"></button>
       </div>
@@ -647,7 +647,7 @@
     <p class="kicker" data-num="04"><span data-i18n="cmp.kicker">Same world, same clock</span></p>
     <div class="head-grid">
       <h2 class="display reveal" data-i18n-html="cmp.title">One camera. <em>Three views.</em></h2>
-      <p class="lede reveal" data-i18n="cmp.lede">CAM-004 · 14.75 s. Pick a frame to move all three views together. At three seconds the camera should be under the chairs.</p>
+      <p class="lede reveal" data-i18n="cmp.lede">Under four chairs · 14.75 s. Pick a frame to move all three views together. At three seconds the camera should be under the chairs.</p>
     </div>
   </div>
 
@@ -698,7 +698,7 @@
     <p class="kicker" data-num="05"><span data-i18n="gal.kicker">Film library</span></p>
     <div class="head-grid">
       <h2 class="display reveal" data-i18n-html="gal.title">Inside <em>49 settings.</em></h2>
-      <p class="lede reveal" data-i18n="gal.lede">Explore 360 direct and author-guided films and 372 agent-guided films. We show the paper’s weighted Task score for 642 matching films. The earlier R01 and R04 checks remain separate.</p>
+      <p class="lede reveal" data-i18n="gal.lede">Explore 360 direct and author-guided films and 372 agent-guided films. We show the paper’s weighted Task score for 642 matching films. The two archived reviews are shown separately.</p>
     </div>
   </div>
   <div id="library"></div>
@@ -873,7 +873,7 @@
     </div>
     <div class="foot-meta">
       <p class="micro-label" data-i18n="foot.provenance">Provenance</p>
-      <p data-i18n="foot.p1">The cover spans six scenes and seven settings. Of 494 outputs, 353 match the paper and 48 carry R04 checks. These groups overlap. The gallery shares 103 films with the cover.</p>
+      <p data-i18n="foot.p1">The 3D explorer spans six scenes and seven settings. Of 494 outputs, 353 match the paper and 48 include follow-up checks. These groups overlap. The gallery shares 103 films with the explorer.</p>
       <p data-i18n="foot.p2">The paper reports separate construction and generation studies. The gallery contains selected media and earlier review editions. Its counts do not define the paper’s sample sizes.</p>
     </div>
   </div>
@@ -884,7 +884,7 @@
 </footer>
 
 <dialog id="replays" aria-labelledby="reviewTitle">
-  <header><span>SP-FB-01　/　R04　/　Seedance</span><button id="reviewClose" aria-label="Close">×</button></header>
+  <header><span><span class="cw-en">Three against two</span><span class="cw-zh">三打二</span>　/　Seedance</span><button id="reviewClose" aria-label="Close">×</button></header>
   <h3 id="reviewTitle"></h3>
   <div id="reviewFrames"></div>
   <div class="review-scrub">
@@ -892,7 +892,7 @@
     <input type="range" min="0" max="6" step="0.001" value="0" id="reviewTime" aria-labelledby="reviewTitle">
     <output id="reviewClock" for="reviewTime"></output>
   </div>
-  <p data-i18n="review.note">Sample times and item verdicts come from the R04 archive. The weighted paper score covers the full film. A dash means this archive has no verdict.</p>
+  <p data-i18n="review.note">Sample times and individual verdicts come from the follow-up review. The weighted paper score covers the full film. A dash means this archive has no verdict.</p>
 </dialog>
 
 <!-- CASE DIALOG -->
@@ -901,7 +901,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
   <div class="dlg-media">
-    <div class="dlg-media-head"><span id="dlgMediaLabel">REFERENCE FRAME</span><span id="dlgMediaCode">CAM-004</span></div>
+    <div class="dlg-media-head"><span id="dlgMediaLabel">REFERENCE FRAME</span><span id="dlgMediaCode"></span></div>
     <video id="dlgVideo" controls playsinline preload="metadata"></video>
     <button class="dlg-play" id="dlgPlay" type="button" aria-label="Play">
       <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
@@ -917,7 +917,7 @@
     <div class="dlg-prov"><span class="micro-label" data-i18n="dlg.media">Media</span><p id="dlgProv"></p></div>
   </div>
   <div class="dlg-body">
-    <p class="dlg-code" id="dlgCode">CAM-004</p>
+    <p class="dlg-code" id="dlgCode"></p>
     <h3 id="dlgTitle">Under four chairs</h3>
     <p class="dlg-tag" id="dlgTag">Path topology</p>
     <div class="dlg-ask">
@@ -945,7 +945,7 @@
   <div class="pair-media">
     <div class="dlg-media-head">
       <span data-i18n="pair.compare">Paired comparison</span>
-      <span id="gdHeadCode">CAM-004</span>
+      <span id="gdHeadCode"></span>
     </div>
     <div class="pair-stage" id="pairStage" data-cursor-label="DRAG">
       <video id="gdWhite" class="split-left" muted loop playsinline preload="metadata" aria-label="White-model guide"></video>
@@ -978,7 +978,7 @@
     </div>
   </div>
   <div class="dlg-body gd-body">
-    <p class="dlg-code" id="gdCode">CAM-004</p>
+    <p class="dlg-code" id="gdCode"></p>
     <h3 id="gdTitle">Under four chairs</h3>
     <p class="dlg-tag" id="gdCase">Seedance 2.5 · author guide</p>
     <dl class="gd-meta">
@@ -1032,20 +1032,20 @@
   <a class="paper-btn" href="citation.bib" download="CodeWorld-Bench.bib"><svg viewBox="0 0 24 24" aria-hidden="true" class="series-icon"><use href="#series-download"/></svg><span class="cw-en">Download .bib</span><span class="cw-zh">下载 .bib</span></a>
  </div>
 </dialog>
-<script src="js/data.js"></script>
+<script src="js/data.js?rev=56b562e197a2"></script>
 <script src="js/review.js"></script>
 <script src="js/agents.js"></script>
-<script src="js/reel.js"></script>
+<script src="js/reel.js?rev=cff13019bd57"></script>
 <script src="js/film-task.js"></script>
 <script src="js/task-display.js"></script>
-<script src="js/library.js?rev=58ecafb782b0"></script>
+<script src="js/library.js?rev=5a581bbd2100"></script>
 <script src="js/paired.js"></script>
-<script src="js/space.js"></script>
-<script src="js/main.js?rev=ffb556346dd4"></script>
+<script src="js/space.js?rev=7fd6ec7089d3"></script>
+<script src="js/main.js?rev=d2cf0e55c420"></script>
 <script src="js/film.js?rev=53da7c712264"></script>
 <script src="js/bench-data.js"></script>
 <script src="js/results.js?rev=2b2c7c605b0d"></script>
 <script src="js/aurora.js"></script>
-<script src="js/paper.js?rev=40f5daa3a1fb"></script>
+<script src="js/paper.js?rev=c5f00614715a"></script>
 </body>
 </html>

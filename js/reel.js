@@ -14,7 +14,7 @@ function installReel({cases, title, L, src, inspect}){
    $('#next6').setAttribute('aria-label',L('Next setting','下一组设置'));
    $('#inspect6').setAttribute('aria-label',L('Review the three views · ','查看三路对照 · ')+title(Films[active]));
    $('#inspect6 strong').textContent=title(Films[active]);
-   $('#inspect6 small').textContent=Films[active].id;
+   $('#inspect6 small').textContent=L('Compare films','对比成片');
    $('output').textContent='0'+(active+1)+'  /  09';
    $('#run6').textContent=auto?'Ⅱ':'▶';
    $('#run6').setAttribute('aria-label',auto?L('Pause','暂停'):L('Play','播放'));

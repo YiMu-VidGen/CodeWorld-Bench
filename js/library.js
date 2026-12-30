@@ -89,7 +89,7 @@ function build(){
  <button data-bank="study">${L("Direct & author","直生与作者引导")} <b>360</b></button>
  <button data-bank="coding">${L("Agent guides","智能体引导")} <b>${AGENTS.length}</b></button></div>
  <select id="catalogFilter" aria-label="${L('Filter','筛选')}"></select>
- <input type="search" id="catalogSearch" aria-label="${L("Search settings","搜索设置")}" placeholder="${L("Search by title or ID","搜索场景名或编号")}">
+ <input type="search" id="catalogSearch" aria-label="${L("Search settings","搜索设置")}" placeholder="${L("Search by scene name","搜索场景名")}">
  </div><div class="lib-meta"><span id="bankNote"></span><output id="matches"></output></div>
  <div id="contactSheet"></div><button id="moreFilms"></button>`;
  $('#catalogSearch').value=query;
@@ -125,7 +125,7 @@ function refresh(){
   const a=agents(c).find(r=>r.agent===(filter==='all'?coder:filter))||agents(c)[0];
   const tag=study?(c.movies.Seedance.guided||c.movies.Seedance.direct).file:a.file;
   const caption=study?available(c)?L('4 pairs','4 组配对'):L('Direct only','仅直生'):filter==='all'?L(agents(c).length+' agents',agents(c).length+' 个智能体'):coderName(a.agent);
-  b.innerHTML=`<div><img alt="" src="${src(tag,'jpg')}" loading="lazy"><i>↗</i><span>${c.id}</span></div><strong>${title(c)}</strong><small>${caption}</small>`;
+  b.innerHTML=`<div><img alt="" src="${src(tag,'jpg')}" loading="lazy"><i>↗</i></div><strong>${title(c)}</strong><small>${caption}</small>`;
   addWipe(b,study?c.movies.Seedance.guided?.proxy:a.proxy);
   b.onclick=()=>{selected=c;if(!study&&filter!=='all')coder=filter;modal.showModal();show()};return b;
  }));
@@ -167,7 +167,7 @@ function show(start=0){
  const seconds=study?c.seconds:agent.seconds;
  const switcher=choices.map(k=>`<button data-pick="${k}" aria-pressed="${k===(study?backend:agent.agent)}">${labels[k]||coderName(k)}</button>`).join('');
  const prev=L('Previous','上一组'),next=L('Next','下一组');
- modal.innerHTML=`<div class="lib-top"><span>${c.id}　 /　 ${heading()}</span><button id="filmBack" aria-label="${prev}">←</button>${pos+1} / ${list.length}<button id="filmNext" aria-label="${next}">→</button><button id="filmClose" aria-label="${L("Close","关闭")}">×</button></div>
+ modal.innerHTML=`<div class="lib-top"><span>${heading()}</span><button id="filmBack" aria-label="${prev}">←</button>${pos+1} / ${list.length}<button id="filmNext" aria-label="${next}">→</button><button id="filmClose" aria-label="${L("Close","关闭")}">×</button></div>
  <h2 id="filmName">${title(c)}</h2><div class="lib-picks">${switcher}</div>
  <div id="watchGrid" style="--cols:${clips.length}">${clips.map(([tag,name])=>`<figure><video src="${src(tag)}" poster="${src(tag,'jpg')}" muted preload="auto" playsinline></video><figcaption>${name}</figcaption></figure>`).join('')}</div>
  <div class="lib-clock"><button id="runFilms"></button><input id="filmSeek" aria-label="${L('Timeline','时间轴')}" type="range" min="0" max="${seconds}" step=".001"><output id="filmClock"></output></div>
@@ -210,23 +210,24 @@ function reading(tracks){
  const entry=(label,clip,fidelity=false)=>{
   const items=Object.entries(clip[edition]).sort(([a],[b])=>a.localeCompare(b));
   let n=0,passes=0;
-  const chips=items.map(([key,[task,times,condition]])=>{
+  const chips=items.map(([, [task,times,condition]], index)=>{
    const status=fidelity?condition:task;
    if(status!=='N/A')n++;
    if(status==='PASS')passes++;
    const at=!fidelity&&times?.length?times[Math.floor(times.length/2)]:null;
-   const tip=key+' · '+verdict[status]+(at==null?'':' · '+at+' s');
-   const content=key+' '+marks[status];
+   const item=L('Check '+(index+1),'第 '+(index+1)+' 项');
+   const tip=item+' · '+verdict[status]+(at==null?'':' · '+at+' s');
+   const content=(index+1)+' '+marks[status];
    return at==null?`<span class="check-still ${status}" title="${tip}">${content}</span>`:
     `<button class="${status}" data-at="${at}" aria-label="${tip}" title="${tip}">${content}</button>`;
   });
   return `<div class="checks5"><b>${label}</b><span class="pass-count">${n?passes+' / '+n+' '+L('pass','通过'):'N/A'}</span>${chips.join('')}</div>`;
  };
- $('#reading').innerHTML=`<div class="readTop"><b>${L('Archive review','存档复核')}</b><button data-ed="v01">R01</button><button data-ed="v04">R04</button></div>
+ $('#reading').innerHTML=`<div class="readTop"><b>${L('Archive review','存档复核')}</b><button data-ed="v01">${L('Initial review','初评')}</button><button data-ed="v04">${L('Follow-up review','复评')}</button></div>
  ${entry(L('Direct · task','直生 · 任务'),tracks.direct)}
  ${tracks.guided?entry(L('Guided · task','引导 · 任务'),tracks.guided)+entry(L('Guided · fidelity','引导 · 保真'),tracks.guided,true):L('This archive contains only direct films for this setting.','本组设置在存档中只有直生成片。')}
  <p>${L('✓ Pass　× Fail　? Unresolved　— Not applicable. Select an outlined check to pause at a recorded sample.','✓ 通过　× 失败　? 未决　— 不适用。点击带边框的判项，可暂停在对应采样时刻。')}</p>
- <p>${L('R01 and R04 reviewed the same films. Counts here use the archived checks. The paper reports weighted scores separately.','R01 和 R04 复核同一批影片。此处按存档判项计数，论文另按权重汇总。')}
+ <p>${L('Both reviews cover the same films. Counts here use the archived checks. The paper reports weighted scores separately.','两轮复核针对同一批影片。此处按存档判项计数，论文另按权重汇总。')}
  ${tracks.guided?L('Fidelity compares the guided film with its actual input. Direct has no guide.','保真度对照实际输入的引导视频，直生没有此项。'):''}</p>`;
  all('#reading [data-at]').forEach(b=>b.onclick=()=>seek(Math.min(+b.dataset.at,+$('#filmSeek').max)));
  all('#reading [data-ed]').forEach(b=>{b.setAttribute('aria-pressed',String(edition===b.dataset.ed));b.onclick=()=>{edition=b.dataset.ed;reading(tracks)}});

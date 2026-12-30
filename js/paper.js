@@ -87,7 +87,13 @@
     play.setAttribute("aria-label", label);
     play.title = label;
   }
+  function labelScene() {
+    const card = cards.find(item => item.dataset.paperScene === active.id);
+    const title = card?.querySelector(".cw-" + root.lang);
+    sceneName.textContent = title?.textContent || "";
+  }
   function translate() {
+    labelScene();
     links.setAttribute("aria-label", local("Sections", "页面导航"));
     burger.setAttribute("aria-label", local("Menu", "菜单"));
     for (const close of all("[data-paper-close]")) close.setAttribute("aria-label", local("Close", "关闭"));
@@ -172,7 +178,7 @@
     active = c;
     sources = [movie.file, movie.proxy].map(tag => "assets/review/" + tag);
     camera.dataset.item = c.id;
-    sceneName.textContent = c.id;
+    labelScene();
     resetPosters();
     sync();
   }

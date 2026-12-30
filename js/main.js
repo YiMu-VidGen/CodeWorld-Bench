@@ -385,11 +385,11 @@
       ["First frame","Fixed camera","Roles","Lineup","Two passes","Early run","Carry & shoot","Goalkeeper","Goal line"],
       ["首帧","固定宽景","人数与角色","站位","两次传接","提前启动","推进与射门","门将反应","整球过线"]
     );
-    const questions = Object.keys(football.labels).map((key,i) => key+" · "+local(labels[i],football.labels[key]));
+    const questions = Object.keys(football.labels).map((key,i) => local(labels[i],football.labels[key]));
     const verdict = { "N/A": "N/A", PASS: "✓", FAIL: "×", UNKNOWN: "?", PLAYBACK: "—" };
     const label = local(
-      {PLAYBACK:"No R04 verdict",PASS:"Pass",FAIL:"Fail",UNKNOWN:"Unresolved","N/A":"N/A"},
-      {PLAYBACK:"无 R04 判定",PASS:"通过",FAIL:"失败",UNKNOWN:"未决","N/A":"不适用"}
+      {PLAYBACK:"No archived verdict",PASS:"Pass",FAIL:"Fail",UNKNOWN:"Unresolved","N/A":"N/A"},
+      {PLAYBACK:"无存档判定",PASS:"通过",FAIL:"失败",UNKNOWN:"未决","N/A":"不适用"}
     );
     const rows = Object.keys(football.labels).map((key,i) => {
       const cells = films.map(f => {
@@ -398,7 +398,7 @@
       }).join("");
       return `<tr><th scope="row"><button>${labels[i]} ↗</button></th>${cells}</tr>`;
     });
-    $("#checks").innerHTML = `<table><thead><tr><th>SP-FB-01</th><th>${local("Direct","直生")}</th>
+    $("#checks").innerHTML = `<table><thead><tr><th>${local("Three against two","三打二")}</th><th>${local("Direct","直生")}</th>
       <th>${local("Author","作者引导")}</th><th>${local("Sol · replay","Sol · 回放")}</th></tr></thead>
       <tbody>${rows.join("")}</tbody></table>`;
     $$("#checks tbody tr").forEach((tr, i) => {
@@ -754,7 +754,7 @@
     pairs.push({
       id: "UE50-046-render",
       code: "UE50-046",
-      caseTitle: c46 ? caseTitle(c46) : "UE50-046",
+      caseTitle: c46 ? caseTitle(c46) : local("Access granted","授权通行"),
       model: "author",
       kind: "render",
       ...pairLeftMedia("UE50-046"),
@@ -788,10 +788,10 @@
       card.dataset.cursorLabel = "OPEN";
       card.tabIndex = 0;
       card.setAttribute("role", "button");
-      card.setAttribute("aria-label", `${pair.code} — ${pair.caseTitle}; ${t("pair.white")} / ${pairSplitMeta(pair).label}`);
+      card.setAttribute("aria-label", `${pair.caseTitle} · ${t("pair.white")} / ${pairSplitMeta(pair).label}`);
       card.innerHTML = `<span class="g-split">${splitMarkup(pair, pair.leftLevel)}</span>
         <span class="g-open" aria-hidden="true">↗</span>
-        <span class="g-meta"><span>${pair.code}</span><b>${pair.caseTitle}</b><i>${pairDisplayModel(pair)} · ${pair.kind === "render" ? t("gal.render") : pair.kind === "author" ? t("gal.author") : t("gal.direct")}</i>${lodSwitchMarkup(pair)}</span>`;
+        <span class="g-meta"><b>${pair.caseTitle}</b><i>${pairDisplayModel(pair)} · ${pair.kind === "render" ? t("gal.render") : pair.kind === "author" ? t("gal.author") : t("gal.direct")}</i>${lodSwitchMarkup(pair)}</span>`;
       const vids = $$("video", card);
       // Where a level switch exists the film leads, so swapping the left proxy
       // never drags the film's clock; other pairs keep the original direction.
@@ -1095,8 +1095,8 @@
     if (!pair) return;
     pairState.pair = pair;
     pairState.level = "fine";
-    $("#gdHeadCode").textContent = pair.code;
-    $("#gdCode").textContent = pair.code;
+    $("#gdHeadCode").textContent = pair.caseTitle;
+    $("#gdCode").textContent = local("Film comparison", "成片对比");
     $("#gdTitle").textContent = pair.caseTitle;
     $("#gdCase").textContent = `${pairDisplayModel(pair)} · ${pairCondition(pair)}`;
     $("#gdRightLab").textContent = pair.kind === "render" ? t("pair.render") : t("pair.film");
@@ -1255,12 +1255,12 @@
     if (!c) return;
     const labels = { ref: t("dlg.ref"), ue: t("dlg.ue"), white: t("dlg.white"), tex: t("dlg.tex") };
     $("#dlgMediaLabel").textContent = labels[tab] || tab;
-    $("#dlgMediaCode").textContent = c.code;
+    $("#dlgMediaCode").textContent = caseTitle(c);
     $("#dlgProv").textContent = tab === "ref" ? t("dlg.provRef") : t("dlg.provMedia");
     dlgMedia.classList.toggle("is-img", tab === "ref");
     if (tab === "ref") {
       dlgImage.src = media(`assets/img/ref-${c.code}.jpg`);
-      dlgImage.alt = `${c.code} reference frame`;
+      dlgImage.alt = caseTitle(c) + local(" · reference frame", " · 参考帧");
       dlgVideo.pause();
     } else {
       const map = { ue: "ue", white: "white", tex: "tex" };
@@ -1276,7 +1276,7 @@
   function fillCase(i) {
     const c = CW.CASES[i];
     currentCase = i;
-    $("#dlgCode").textContent = c.code;
+    $("#dlgCode").textContent = local("Scene brief", "场景说明");
     $("#dlgTitle").textContent = caseTitle(c);
     $("#dlgTag").textContent = caseTag(c);
     $("#dlgAsk").textContent = caseAsk(c);
