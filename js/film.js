@@ -84,10 +84,10 @@
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     document.getElementById('film').scrollIntoView({behavior:'instant',block:'start'});
-    play(e.currentTarget.id === 'watchFilm' ? (video.ended ? 0 : video.currentTime) : Number(chapters.at(-1).dataset.start));
+    play(!e.currentTarget.classList.contains('replay-edit') ? (video.ended ? 0 : video.currentTime) : Number(chapters.at(-1).dataset.start));
     video.focus({preventScroll:true});
   };
-  document.querySelectorAll('#watchFilm, .replay-edit').forEach(link => link.addEventListener('click', jump));
+  document.querySelectorAll('#watchFilm, #atlasFilm, .replay-edit').forEach(link => link.addEventListener('click', jump));
   video.addEventListener('timeupdate', progress);
   video.addEventListener('error', () => { error.hidden = false; });
   // Two rapid jumps can happen between successive intersection observations.

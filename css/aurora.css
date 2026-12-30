@@ -5,9 +5,9 @@
 #overview .orbits{mask-image:none;opacity:1;transition:opacity .8s}
 #overview.open .orbits{opacity:.22}
 #overview .cover-copy{top:42%;left:6.2%;transform:translateY(-50%);text-align:left}
-#overview .cover-copy h1{font-size:min(5.35vw,10.8vh);letter-spacing:-.07em;line-height:1.13;margin-left:-.048em;font-weight:500}
-#overview:not(.daylight,.still) .cover-copy h1{background:linear-gradient(168deg,#fff 33%,#d9e3ff 73%,#889edc);background-clip:text;color:transparent}
-#overview:not(.daylight,.still) .cover-copy h1 strong{color:#ffae7e}
+#overview .cover-copy .atlas-title{font-size:min(5.35vw,10.8vh);letter-spacing:-.07em;line-height:1.13;margin-left:-.048em;font-weight:500}
+#overview:not(.daylight,.still) .cover-copy .atlas-title{background:linear-gradient(168deg,#fff 33%,#d9e3ff 73%,#889edc);background-clip:text;color:transparent}
+#overview:not(.daylight,.still) .cover-copy .atlas-title strong{color:#ffae7e}
 #overview .cover-copy p{margin:1.4vh 0 4.7vh;letter-spacing:-.049em;font-size:min(2.86vw,4.8vh);font-weight:390}
 #overview .cover-copy p[lang=zh]{font-size:min(2.18vw,4.5vh);letter-spacing:0}
 #overview:not(.daylight,.still) .cover-copy p em{color:#ffb389}
@@ -37,12 +37,12 @@
 #overview.still .portal:before{bottom:36px}
 @media(prefers-reduced-motion:no-preference){
  .cover-copy>*{animation:upstage 1s cubic-bezier(.2,.75,.2,1) both}
- .cover-copy h1{animation-delay:.07s}.cover-copy p{animation-delay:.14s}.cover-actions{animation-delay:.21s}
+ .cover-copy .atlas-title{animation-delay:.07s}.cover-copy p{animation-delay:.14s}.cover-actions{animation-delay:.21s}
  @keyframes upstage{from{opacity:0;transform:translateY(25px);filter:blur(7px)}}
 }
 #overview.portrait .cover-copy{top:22.6%;left:50%;transform:translate(-50%,-50%);text-align:center}
 .portrait :is(.cover-actions,.hero-caption){justify-content:center;gap:16px}
-#overview.portrait .cover-copy h1{font-size:min(10.8vw,7.3svh);margin-left:0}
+#overview.portrait .cover-copy .atlas-title{font-size:min(10.8vw,7.3svh);margin-left:0}
 #overview.portrait .cover-copy p{font-size:min(6vw,3.4svh);margin:.45svh 0 2svh}
 #overview.portrait .cover-copy p[lang=zh]{font-size:min(5.1vw,2.8svh)}
 .portrait .hero-caption{display:none}

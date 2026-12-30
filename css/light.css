@@ -110,7 +110,7 @@
 :root[data-theme="light"] #overview .hero-caption { color: var(--muted); }
 :root[data-theme="light"] #overview .hero-caption b,
 :root[data-theme="light"] #overview .hero-caption b::after { background: #cc5524; box-shadow: none; }
-:root[data-theme="light"] #overview .cover-copy h1 { color: #101f3c; }
+:root[data-theme="light"] #overview .cover-copy .atlas-title { color: #101f3c; }
 :root[data-theme="light"] #overview .cover-copy p em,
 :root[data-theme="light"] #overview #context .key4,
 :root[data-theme="light"] #overview #steps [aria-current=true] b { color: var(--hot); }
@@ -121,7 +121,7 @@
 }
 :root[data-theme="light"] #overview .noir { box-shadow: 0 7px 18px -7px #16366a55; }
 :root[data-theme="light"] #overview .noir:hover { background: var(--blue); }
-:root[data-theme="light"] #overview :is(#watchFilm, #currentWorld) { color: var(--ink-soft); }
+:root[data-theme="light"] #overview :is(#atlasFilm, #currentWorld) { color: var(--ink-soft); }
 :root[data-theme="light"] #overview :is(.atlas-end, .portal span i, #steps button, #context small, .metric span, .opts b, #toolbar7 small) {
   color: var(--muted);
 }
@@ -150,7 +150,7 @@
   background: #e1ecff;
   border-color: var(--blue);
 }
-:root[data-theme="light"] #overview :is(#watchFilm, #steps button, #switchWorld button, #resetAtlas, #auto7, #motion, .portal):hover { color: var(--blue); }
+:root[data-theme="light"] #overview :is(#atlasFilm, #steps button, #switchWorld button, #resetAtlas, #auto7, #motion, .portal):hover { color: var(--blue); }
 :root[data-theme="light"] #overview :is(#context pre, #code7) {
   color: #1a4786;
   background: rgb(255 255 255 / 94%);

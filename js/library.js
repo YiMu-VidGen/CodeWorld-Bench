@@ -169,7 +169,7 @@ function show(start=0){
  const prev=L('Previous','上一组'),next=L('Next','下一组');
  modal.innerHTML=`<div class="lib-top"><span>${c.id}　 /　 ${heading()}</span><button id="filmBack" aria-label="${prev}">←</button>${pos+1} / ${list.length}<button id="filmNext" aria-label="${next}">→</button><button id="filmClose" aria-label="${L("Close","关闭")}">×</button></div>
  <h2 id="filmName">${title(c)}</h2><div class="lib-picks">${switcher}</div>
- <div id="watchGrid" style="--cols:${clips.length}">${clips.map(([tag,name])=>`<figure><video src="${src(tag)}" muted preload="auto" playsinline></video><figcaption>${name}</figcaption></figure>`).join('')}</div>
+ <div id="watchGrid" style="--cols:${clips.length}">${clips.map(([tag,name])=>`<figure><video src="${src(tag)}" poster="${src(tag,'jpg')}" muted preload="auto" playsinline></video><figcaption>${name}</figcaption></figure>`).join('')}</div>
  <div class="lib-clock"><button id="runFilms"></button><input id="filmSeek" aria-label="${L('Timeline','时间轴')}" type="range" min="0" max="${seconds}" step=".001"><output id="filmClock"></output></div>
  <div id="paperReadout" class="paper-score" hidden></div>
  <section id="reading"></section>
@@ -240,6 +240,19 @@ modal.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.ke
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&modal.open)pause()});
 new MutationObserver(build).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 build();
+// The cover opens a matched study clip without resetting a reader’s gallery filters.
+document.addEventListener('cw:preview', e => {
+ const shot = cases.find(q => q.id === e.detail?.id);
+ if (!shot?.movies.Seedance.guided || modal.open) return;
+ resumeLibrary = {mode, backend, list, edition};
+ mode = 'study'; backend = 'Seedance'; edition = 'v04';
+ list = [...document.querySelectorAll('[data-paper-scene]')].map(b => cases.find(q => q.id === b.dataset.paperScene));
+ selected = shot;
+ modal.showModal();
+ show();
+ $('#filmClose').focus({preventScroll:true});
+ if (e.detail.play && !matchMedia('(prefers-reduced-motion: reduce)').matches) toggle();
+});
 // Direct links from the three examples in the evaluation repository.
 const example = new URLSearchParams(location.search).get('example');
 if (['SP-FB-01', 'CAM-004', 'UE50-046-A'].includes(example)) {

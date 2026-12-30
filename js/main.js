@@ -33,7 +33,16 @@
     const before = pin && pin.getBoundingClientRect().top;
     lang = next;
     document.documentElement.lang = next;
-    try { localStorage.setItem("cwbench-lang", next); } catch {}
+    try {
+      if (rerender) {
+        localStorage.setItem("cwbench-lang", next);
+        const url = new URL(location.href);
+        if (url.searchParams.has("lang")) {
+          url.searchParams.set("lang", next);
+          history.replaceState(history.state, "", url);
+        }
+      }
+    } catch {}
     i18nNodes().forEach((el) => {
       const key = el.dataset.i18n || el.dataset.i18nHtml;
       if (!key) return;
@@ -254,19 +263,19 @@
   /* ---------------- nav / progress / reveal ---------------- */
   const nav = $("#nav");
   const progress = $("#navProgress");
-  const navLinks = $$(".nav-links a");
+  const navLinks = $$("#navLinks a");
 
   function buildRail() {
     const rail = $("#sectionRail");
     if (!rail) return;
     rail.innerHTML = "";
-    $$(".nav-links a").forEach((a, i) => {
+    $$("#navLinks a").forEach((a, i) => {
       const href = a.getAttribute("href");
       const el = document.querySelector(href);
       if (!el) return;
       const link = document.createElement("a");
       link.href = href;
-      link.setAttribute("aria-label", a.textContent.trim());
+      link.setAttribute("aria-label", a.querySelector(".cw-" + lang).textContent.trim());
       link.innerHTML = `<span class="rail-dot"></span>`;
       link.addEventListener("click", (e) => {
         e.preventDefault();
@@ -283,7 +292,11 @@
       const el = document.querySelector(a.getAttribute("href"));
       if (el && el.getBoundingClientRect().top + window.scrollY <= y) current = a;
     });
-    navLinks.forEach((a) => a.classList.toggle("is-current", a === current));
+    navLinks.forEach(a => {
+      a.classList.toggle("is-current", a === current);
+      if (a === current) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
     const currentHref = current?.getAttribute("href");
     $$("#sectionRail a").forEach((a) => a.classList.toggle("is-current", a.getAttribute("href") === currentHref));
 
@@ -300,17 +313,18 @@
   }
 
   function initScroll() {
-    const heroEl = $("#overview");
+    const heroEl = $("#paper");
     const onScroll = () => {
       const y = window.scrollY;
       nav.classList.toggle("is-scrolled", y > 40);
+      document.body.classList.toggle("on-paper", heroEl.getBoundingClientRect().bottom > innerHeight * .38);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       progress.style.width = `${max > 0 ? Math.min(100, (y / max) * 100) : 0}%`;
       updateChrome();
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", updateChrome, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
   }
 
   function initReveal() {
@@ -1491,9 +1505,7 @@
   }
 
   /* ---------------- copy citation ---------------- */
-  function initCopy() {
-    const btn = $("#copyCite");
-    const entry = $("#bibtex");
+  function initCopy(btn, entry) {
     let timer;
     btn.addEventListener("click", async () => {
       clearTimeout(timer);
@@ -1605,7 +1617,7 @@
           history.replaceState(history.state, "", url);
         }
       }
-      if (meta) meta.setAttribute("content", theme === "light" ? "#f6f8fc" : "#060810");
+      if (meta) meta.setAttribute("content", theme === "light" ? "#f7fbff" : "#080f22");
       const isLight = theme === "light";
       btn.setAttribute("aria-pressed", String(isLight));
       updateThemeLabel();
@@ -1662,7 +1674,9 @@
     initDots();
     initAttr();
     window.renderPaperResults(lang);
-    initCopy();
+    initCopy($("#copyCite"), $("#bibtex"));
+    $("#paperBib").textContent = $("#bibtex").textContent;
+    initCopy($("#copyPaper"), $("#paperBib"));
 
     updateAttr("retained");
 
@@ -1673,7 +1687,7 @@
         const open = navLinks.classList.toggle("is-open");
         burger.setAttribute("aria-expanded", String(open));
       });
-      $$("a", navLinks).forEach((a) => a.addEventListener("click", () => {
+      $$("#navLinks a, #seriesLinks a").forEach((a) => a.addEventListener("click", () => {
         navLinks.classList.remove("is-open");
         burger.setAttribute("aria-expanded", "false");
       }));
