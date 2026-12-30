@@ -1587,17 +1587,16 @@ button.node:hover, button.node:focus-visible { border-color: var(--c, var(--ink)
 .footer-top { max-width: var(--max); margin: 0 auto 60px; }
 .footer-mark { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(56px, 8vw, 110px); font-weight: 300; line-height: 0.9; letter-spacing: -0.04em; color: #f4e7cf; }
 .footer-line { margin: 14px 0 0; font-size: 16px; color: var(--muted); max-width: 44ch; }
-.footer-grid { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.5fr 1fr; gap: clamp(28px, 5vw, 72px); padding-top: 34px; border-top: 1px solid var(--line); }
+.footer-grid { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 4fr) minmax(9rem, 1fr); gap: clamp(28px, 5vw, 72px); padding-top: 34px; border-top: 1px solid var(--line); }
 .footer-grid > * { min-width: 0; }
 .cite pre { margin: 0 0 12px; padding: 16px; background: var(--card); border: 1px solid var(--line); font-family: var(--mono); font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); overflow-x: auto; }
 .copy-btn { position: relative; display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line-ui); border-radius: 999px; padding: 8px 14px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); transition: 0.25s; }
 .copy-btn:hover { color: var(--ink); border-color: var(--ink); }
 .copy-btn .copy-state { display: none; color: var(--w); }
 .copy-btn.is-copied .copy-state { display: inline; }
-.foot-links, .foot-meta { display: flex; flex-direction: column; gap: 8px; }
+.foot-links { display: flex; flex-direction: column; gap: 8px; }
 .foot-links a { font-size: 14px; color: var(--muted); transition: color 0.2s; width: fit-content; }
 .foot-links a:hover { color: var(--ink); }
-.foot-meta p:not(.micro-label) { margin: 0 0 12px; font-size: 13.5px; line-height: 1.7; color: var(--muted-2); max-width: 38ch; }
 .footer-bottom { max-width: var(--max); margin: 60px auto 0; padding-top: 18px; border-top: 1px solid var(--line-soft); display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-2); }
 .footer-bottom a:hover { color: var(--ink); }
 
@@ -1771,7 +1770,6 @@ html[lang="zh"] .dlg-original { display: none; }
   .finding { grid-template-columns: 50px 1fr; }
   .finding p { grid-column: 2; }
   .f-src { grid-column: 2; }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
   .case-dialog { grid-template-columns: 1fr; overflow-y: auto; }
   .dlg-media { position: sticky; top: 0; z-index: 3; }
   .dlg-body { max-height: none; }
@@ -2570,7 +2568,6 @@ html { background: var(--bg); }
 :root[data-theme="light"] .copy-btn:hover { color: var(--ink); border-color: var(--ink); }
 :root[data-theme="light"] .foot-links a { color: var(--muted); }
 :root[data-theme="light"] .foot-links a:hover { color: var(--ink); }
-:root[data-theme="light"] .foot-meta p:not(.micro-label) { color: var(--muted-2); }
 :root[data-theme="light"] .footer-bottom { color: var(--muted-2); border-top-color: var(--line-soft); }
 
 /* manifesto band stays dark/cinematic; keep its text light */

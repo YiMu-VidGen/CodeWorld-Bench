@@ -15,7 +15,6 @@
   const scopes = () => ({49: t('49 available', '可用 49 项'), 39: t('39 shared', '共同 39 项')});
   const arms = () => [white(), tex()];
   const paper = table => `<span class="pr-table-ref">${t('Table ', '表 ')}${table}</span>`;
-  const csv = (slug, label) => `<a class="pr-paper" href="assets/paper/CW-Bench-${slug}.csv" download>${label} · CSV ↓</a>`;
   const formatCI = v => String(v).replace(/,(\S)/, ', $1');
   const note = (text, ...refs) => `<p class="pr-note">${text} ${refs.join(' ')}</p>`;
   const intro = text => `<p class="pr-intro">${text}</p>`;
@@ -56,8 +55,7 @@
           ${info.map(([key,value]) => `<span>${key}<strong>${value}</strong></span>`).join('')}</div>`, axis === 'look' ? 'pr-look' : '');
       }).join('')}</div>` +
       note(t('Overall = 50% program + 30% guide task + 20% guide appearance. Settings have equal weight. Expand a row to see coverage, the share of applicable weight with a definite verdict.',
-        '综合分按程序 50%、引导任务 30%、引导外观 20% 加权，各设置等权。展开行可查看已有明确判断的任务权重占比。'), paper(4), paper(19),
-        `<a class="pr-paper" href="assets/paper/CW-Bench-coding.csv" download>${t('Construction scores · CSV ↓','构建分明细 · CSV ↓')}</a>`);
+        '综合分按程序 50%、引导任务 30%、引导外观 20% 加权，各设置等权。展开行可查看已有明确判断的任务权重占比。'), paper(4), paper(19));
   }
 
   let selectedGuide = 0;
@@ -130,7 +128,7 @@
       '六个生成器都支持直接生成。引导来自同一批 421 个程序，覆盖 49 个设置。直生与引导生成的提示词和输入条件也有变化。')) +
       `<div class="pr-summary"><div><strong>+25.17</strong><span>${t('Mean Task · six generators','六个生成器平均任务分')}<br>${direct()} 46.62 → ${white()} 71.79</span></div><p>95% CI [21.46, 28.80]</p></div>` +
       table([generator(),direct(),white(),tex(),t('Untextured − direct [95% CI]','白模 − 直生 [95% 置信区间]')],rows) +
-      note(t('Differences use unrounded scores. Texture adds 0.45 points on average (95% CI −0.78 to 1.69).','分差按未舍入的分数计算。贴图相对白模平均提高 0.45 分，95% 置信区间为 −0.78 至 1.69。'),paper(8),'<a class="pr-paper" href="assets/paper/CW-Bench-gains.csv" download>CSV ↓</a>') +
+      note(t('Differences use unrounded scores. Texture adds 0.45 points on average (95% CI −0.78 to 1.69).','分差按未舍入的分数计算。贴图相对白模平均提高 0.45 分，95% 置信区间为 −0.78 至 1.69。'),paper(8)) +
       details('families',t('Mean gain over direct generation by family','各类任务相对直生的平均增益'),
         table([t('Family','任务类别'),white(),tex()],family.map((name,i)=>[t(name,cn[i]),...data.families.at(-1).slice(1+2*i,3+2*i)]))+note(t('Six-generator mean','六个生成器的均值'),paper(17))) +
       details('primary',t('How often do all primary events pass?','所有主要事件都通过的视频占多少？'),
@@ -146,7 +144,7 @@
       table([source(),'Kling','Seedance','Wan','MiniMax H3',t('Mean','均值')],
         ordered.map(r => [r.name, ...r.task[sourceArm]])) +
       note(t('Rows rank agents by mean video Task over 42–49 settings per agent. The study uses the original programs that supplied the guides.',
-        '按成片任务均分从高到低排列，各智能体覆盖 42 至 49 个设置。统计沿用实际提供引导的原始程序。'), paper(19), paper(20), csv('sources',t('Nine sources','九个来源')));
+        '按成片任务均分从高到低排列，各智能体覆盖 42 至 49 个设置。统计沿用实际提供引导的原始程序。'), paper(19), paper(20));
   }
 
   function methods() {
@@ -217,7 +215,7 @@
           '49 个设置 · 4 个商业系统、6 个学术系统 · 490 部作者白模引导成片')}</div>
        <div class="pr-method-${panel}">${table([generator(), ...labels[panel]], values.map(([name,...cells]) =>
         [name,...cells.map((c,i) => i === metric ? `<strong>${c}</strong>` : formatCI(c))]))}</div>` +
-      note(notes[panel], ...citations[panel], csv('generators',t('Generator scores','生成器得分'))) + content;
+      note(notes[panel], ...citations[panel]) + content;
   }
 
   function errors() {

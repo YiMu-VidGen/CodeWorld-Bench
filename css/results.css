@@ -17,8 +17,6 @@
   margin: 0 0 24px;
 }
 #paperResults .pr-note { font-size: 14px; margin: 19px 0 0; }
-.pr-paper { display: inline-block; color: var(--pr-blue); margin-inline-start: .2em; }
-.pr-paper:hover { text-decoration: underline; }
 .pr-controls, .pr-group, .pr-summary, .pr-summary > div, .pr-legend, .pr-legend > span {
   display: flex;
   flex-wrap: wrap;
